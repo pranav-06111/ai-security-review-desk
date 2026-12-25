@@ -2,7 +2,7 @@
 
 Review a draft AI response before sharing it. The app highlights potential disclosures, lets you decide which passages to mask, and exports a reviewed text file.
 
-**Phase 1 · Browser prototype** by [Pranav Angadi](https://github.com/pranav-06111)
+**Browser scanner and local Express API** by [Pranav Angadi](https://github.com/pranav-06111)
 
 ![Desktop workspace showing three findings in a synthetic response](docs/workspace.png)
 
@@ -19,6 +19,24 @@ python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open [localhost on port 8000](http://127.0.0.1:8000/). On Windows, use `py` if your Python launcher requires it.
+
+## Local Express API
+
+With Node.js 22 or later, run these commands in the project folder.
+
+```sh
+npm ci
+npm test
+npm start
+```
+
+Open [the workspace](http://127.0.0.1:3000/) or check [GET /api/health](http://127.0.0.1:3000/api/health). The UI continues to scan in your browser. To try the API separately, send a JSON request from a second terminal.
+
+```sh
+curl -H "Content-Type: application/json" --data '{"text":"Contact maya@example.com"}' http://127.0.0.1:3000/api/scan
+```
+
+Expect one email finding from offset 8 to 24 (exclusive). The response contains positions, rule metadata and an empty decision. The endpoint processes text in memory. Blank or malformed input returns 400, oversized text returns 413 and unsupported content types return 415.
 
 ## Try a review
 
@@ -46,7 +64,7 @@ Confirm the key and dismiss the email. The preview should keep the address and r
 
 The browser checks for email addresses, common Indian mobile formats, and values after credential labels such as `API key:`. These pattern checks can miss sensitive data or flag ordinary text. Inspect the entire preview before sharing.
 
-The current app processes text in memory and makes no scan API requests. A new scan, edit, or reload resets decisions. The original response stays readable during review. A downloaded file persists on your device and includes dismissed and unmatched text.
+The browser workspace processes text in memory and makes no scan API requests. A new scan, edit, or reload resets decisions. The original response stays readable during review. A downloaded file persists on your device and includes dismissed and unmatched text.
 
 ## Implementation
 
@@ -56,5 +74,7 @@ The current app processes text in memory and makes no scan API requests. A new s
 | `style.css` | Responsive layout, scan sweep, and motion preferences |
 | `rules.js` | Pattern matching, range merging, and redaction |
 | `desk.js` | Review state, keyboard focus, Canvas ribbon, and export |
+
+The Express entry point is `server.js`. The API checks live in `server.test.js`.
 
 See the [project specification](docs/SPECIFICATION.md) for rule boundaries, manual tests, and the proposed Express, PostgreSQL, and n8n workflow.

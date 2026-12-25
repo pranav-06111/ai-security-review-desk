@@ -33,3 +33,7 @@ function redact(text, findings) {
   }
   return result + text.slice(cursor);
 }
+
+if (typeof module !== 'undefined') {
+  module.exports = { detect, redact };
+}

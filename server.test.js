@@ -1,0 +1,44 @@
+const { before, after, test } = require('node:test');
+const assert = require('node:assert/strict');
+const { once } = require('node:events');
+const app = require('./server');
+
+let server, base;
+before(async () => {
+  server = app.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  base = 'http://127.0.0.1:' + server.address().port;
+});
+after(() => server.close());
+
+function scan(body, type = 'application/json') {
+  return fetch(base + '/api/scan', { method: 'POST', headers: { 'Content-Type': type }, body });
+}
+
+test('serves the UI and health check with private files excluded', async () => {
+  assert.equal((await fetch(base)).status, 200);
+  assert.deepEqual(await (await fetch(base + '/api/health')).json(), { status: 'ok' });
+  for (const path of ['/server.js', '/.git/config', '/.env', '/package.json']) {
+    assert.equal((await fetch(base + path)).status, 404);
+  }
+});
+
+test('returns offsets without echoing the input', async () => {
+  const text = '🌙 maya@example.com +91 98765 43210 API key: demo_key_7X42sample';
+  const response = await scan(JSON.stringify({ text }));
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  const { findings } = await response.json();
+  assert.deepEqual(findings.map(f => text.slice(f.start, f.end)),
+    ['maya@example.com', '+91 98765 43210', 'demo_key_7X42sample']);
+  assert.doesNotMatch(JSON.stringify(findings), /maya|98765|demo_key/);
+});
+
+test('rejects malformed or oversize requests and accepts the editor limit', async () => {
+  for (const body of ['{}', '{"text":123}', '{"text":" "}', '{']) {
+    assert.equal((await scan(body)).status, 400);
+  }
+  assert.equal((await scan('abc', 'text/plain')).status, 415);
+  assert.equal((await scan(JSON.stringify({text:'x'.repeat(30001)}))).status, 413);
+  const response = await scan(JSON.stringify({text:'x '.repeat(15000)}));
+  assert.deepEqual(await response.json(), {findings:[]});
+});
