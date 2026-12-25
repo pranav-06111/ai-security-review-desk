@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
+    "test:db": "node --test db/testing/integration.js",
     "db:check": "node db/cli.js check",
     "db:migrate": "node db/cli.js migrate",
     "db:status": "node db/cli.js status"
