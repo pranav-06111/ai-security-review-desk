@@ -18,6 +18,9 @@ Status uses the separate migration connection in a read-only transaction. Before
 | [002_scans.sql](../db/migrations/002_scans.sql) | Creates owner-scoped submissions, one job per submission and queue indexes |
 | [003_review.sql](../db/migrations/003_review.sql) | Creates findings keyed by submission and start offset, plus account activity |
 | [004_permissions.sql](../db/migrations/004_permissions.sql) | Grants access to identified objects and columns only |
+| [005_account_email.sql](../db/migrations/005_account_email.sql) | Adds a nullable, unique email address with canonical form checks. Existing records retain null. |
+
+The existing SELECT and INSERT grants cover email. The restricted role cannot update it directly. Files 001 through 004 keep their original checksums.
 
 The [runner](../db/migrate.js) checks filenames in consecutive numeric order, starting at 001. It takes a transaction-scoped advisory lock so two runners cannot both install the same file. It compares the applied prefix with `review_desk.schema_migrations`, which contains a filename primary key, SHA-256 checksum and application timestamp. Checksums normalize Windows CRLF to LF. Missing, renamed or edited applied files stop the operation.
 
@@ -39,7 +42,7 @@ The migration login owns the schema and tables. Application queries must qualify
 
 The app has no direct delete grant on jobs, findings or audit events. Foreign key cascades remove dependent rows with their parent. A deletion of a submission leaves account activity intact. Account deletion removes that user's activity. Only authorized maintenance may purge old events directly. The app does not own objects, create tables or receive grants on future tables.
 
-The schema checks row shape, deadlines, offset bounds and state combinations. The future service must still enforce account ownership on every query, create the submission and job together, validate encrypted envelopes and hashes, check spans against decrypted text, verify lease transitions, limit expiry changes and perform retention cleanup. A byte length check cannot establish encryption. Database role permissions alone do not isolate individual reviewers. No real scan writes, login flow, encryption implementation or automated retention worker are enabled. See the [privacy design](DATA_PRIVACY.md).
+The schema checks row shape, deadlines, offset bounds and state combinations. The [account API](AUTHENTICATION.md) manages credentials and sessions. A future saved-review service must enforce account ownership on every query, create the submission and job together, validate encrypted envelopes, check spans against decrypted text, verify lease transitions, limit expiry changes and perform retention cleanup. A byte length check cannot establish encryption. Database role permissions alone do not isolate individual reviewers. No real scan writes, encryption implementation or automated retention worker are enabled. See the [privacy design](DATA_PRIVACY.md).
 
 ## Adding a migration
 

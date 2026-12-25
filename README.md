@@ -81,7 +81,7 @@ See the [project specification](docs/SPECIFICATION.md) for rule boundaries, manu
 
 ## Optional PostgreSQL setup
 
-Phase 2.2 adds a PostgreSQL connection pool, migrations and [database health](http://127.0.0.1:3000/api/health/db). Browser scans and the Express scan endpoint still work without PostgreSQL. Neither saves drafts. Accounts and saved reviews remain future work.
+Phase 2.2 adds a PostgreSQL connection pool, migrations and [database health](http://127.0.0.1:3000/api/health/db). Browser scans and the Express scan endpoint still work without PostgreSQL. Neither saves drafts. Saved reviews remain future work.
 
 Follow the [Windows setup guide](docs/DATABASE_SETUP.md) to configure the app and migration owner separately. Read [migration and recovery instructions](docs/MIGRATIONS.md) before applying changes.
 
@@ -94,6 +94,16 @@ npm run test:db
 ```
 
 The database health endpoint returns 200 when its query succeeds and 503 when unavailable. The ordinary health check remains independent. The database tests use a disposable local cluster and synthetic data. Run `npm test` for the suite that requires no PostgreSQL installation.
+
+## Optional authentication API
+
+Phase 2.3 adds registration, login, current-user lookup, logout and logout across devices. These backend routes require PostgreSQL and a trusted origin. The workspace remains anonymous and has no sign-in screen.
+
+- [Authentication setup](docs/AUTHENTICATION.md) covers migration 005, Windows configuration and testing.
+- [API walkthrough](docs/AUTH_API.md) provides JSON examples and response codes.
+- [Session security](docs/SESSION_SECURITY.md) explains cookies, origin checks, expiration and request limits.
+
+Run `npm run test:auth` for isolated integration tests. Email ownership verification, recovery and deployment are outside this release.
 
 ### Architecture and future saved reviews
 

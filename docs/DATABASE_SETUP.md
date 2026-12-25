@@ -57,16 +57,19 @@ npm.cmd run db:status
 npm.cmd start
 ```
 
-Expect a restricted connection confirmation, four pending files on first use, then four applied files after migration. Open [server health](http://127.0.0.1:3000/api/health) and [database health](http://127.0.0.1:3000/api/health/db). The database route runs `SELECT 1`. A 200 with `{"status":"ok"}` confirms connectivity. A 503 with `{"status":"unavailable"}` leaves the scanner usable. The route does not check migration status. Use Ctrl+C to stop the server and close its pool. Restart after editing a loaded configuration.
+Expect a restricted connection confirmation, five pending files on first use, then five applied files after migration. Open [server health](http://127.0.0.1:3000/api/health) and [database health](http://127.0.0.1:3000/api/health/db). The database route runs `SELECT 1`. A 200 with `{"status":"ok"}` confirms connectivity. A 503 with `{"status":"unavailable"}` leaves the scanner usable. The route does not check migration status. Use Ctrl+C to stop the server and close its pool. Restart after editing a loaded configuration.
+
+See [authentication setup](AUTHENTICATION.md) for the optional account API and its process settings.
 
 ## 4. Run the tests
 
 ```powershell
 npm.cmd test
 npm.cmd run test:db
+npm.cmd run test:auth
 ```
 
-The first suite uses no database. The second needs the installed PostgreSQL binaries and a writable temporary directory. It starts a separate, short-lived cluster on a free loopback port with random test credentials, checks its data directory, creates a test-only role and runs synthetic fixtures. It never targets the development database or uses its passwords. The test harness stops the temporary server and removes its own directory at the end. Run as a normal Windows user.
+The first suite uses no database. Each of the others needs the installed PostgreSQL binaries and a writable temporary directory. It starts a separate, short-lived cluster on a free loopback port with random test credentials, checks its data directory, creates a test-only role and runs synthetic fixtures. It never targets the development database or uses its passwords. The test harness stops the temporary server and removes its own directory at the end. Run as a normal Windows user.
 
 ## Troubleshooting
 
