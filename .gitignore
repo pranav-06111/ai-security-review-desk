@@ -1,0 +1,14 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Local review exports
+reviewed-response*.txt
+
+# Development files
+node_modules/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
