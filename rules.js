@@ -1,6 +1,7 @@
 const rules = [
   ['Possible credential', /(?:\b(?:api[_ -]?key|password|access[_ -]?token|secret)\s*[:=]\s*["']?)([a-z0-9_./+=!@#$%-]{6,})/gi, 'A value follows a credential label.'],
-  ['Email address', /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b/gi, 'This address could identify a person.'],
+  // Consume a failed local part in one step instead of retrying at every character.
+  ['Email address', /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b|(?<skip>[a-z0-9._%+-]+)/gi, 'This address could identify a person.'],
   ['Phone number', /(?<![\w+])(?:\+?91[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\w)/g, 'Matches a common Indian mobile format.']
 ];
 
@@ -8,6 +9,7 @@ function detect(text) {
   const matches = [];
   for (const [name, pattern, explanation] of rules) {
     for (const match of text.matchAll(pattern)) {
+      if (match.groups?.skip) continue;
       const end = match.index + match[0].length;
       const start = end - (match[1] ?? match[0]).length;
       matches.push({start, end, name, explanation, decision: ''});

@@ -39,6 +39,14 @@ test('rejects malformed or oversize requests and accepts the editor limit', asyn
   }
   assert.equal((await scan('abc', 'text/plain')).status, 415);
   assert.equal((await scan(JSON.stringify({text:'x'.repeat(30001)}))).status, 413);
-  const response = await scan(JSON.stringify({text:'x '.repeat(15000)}));
+  const response = await scan(JSON.stringify({text:'x'.repeat(30000)}));
   assert.deepEqual(await response.json(), {findings:[]});
+});
+
+test('preserves complete email ranges after long words and punctuation', async () => {
+  const addresses = ['Maya.A+desk@example.com', '+a_b%2-test@example.org'];
+  const text = 'x'.repeat(29000) + ' (' + addresses.join('') + ')';
+  const response = await scan(JSON.stringify({ text }));
+  const { findings } = await response.json();
+  assert.deepEqual(findings.map(f => text.slice(f.start, f.end)), addresses);
 });
