@@ -78,3 +78,11 @@ The browser workspace processes text in memory and makes no scan API requests. A
 The Express entry point is `server.js`. The API checks live in `server.test.js`.
 
 See the [project specification](docs/SPECIFICATION.md) for rule boundaries, manual tests, the local Express API, and future plans for PostgreSQL and n8n.
+
+## Proposed database architecture
+
+Phase 2.1 describes optional saved reviews. The current app still runs without PostgreSQL or an account.
+
+- [PostgreSQL schema and lifecycle](docs/DATABASE_DESIGN.md) covers ownership, jobs, retries and review decisions.
+- [Entity relationship diagram](docs/ER_DIAGRAM.md) follows one synthetic review from detection to export.
+- [Data privacy and retention](docs/DATA_PRIVACY.md) explains how saving, reopening and deleting a review would work.
