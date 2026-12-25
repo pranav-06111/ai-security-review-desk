@@ -79,9 +79,23 @@ The Express entry point is `server.js`. The API checks live in `server.test.js`.
 
 See the [project specification](docs/SPECIFICATION.md) for rule boundaries, manual tests, the local Express API, and future plans for PostgreSQL and n8n.
 
-## Proposed database architecture
+## Optional PostgreSQL setup
 
-Phase 2.1 describes optional saved reviews. The current app still runs without PostgreSQL or an account.
+Phase 2.2 adds a PostgreSQL connection pool, migrations and [database health](http://127.0.0.1:3000/api/health/db). Browser scans and the Express scan endpoint still work without PostgreSQL. Neither saves drafts. Accounts and saved reviews remain future work.
+
+Follow the [Windows setup guide](docs/DATABASE_SETUP.md) to configure the app and migration owner separately. Read [migration and recovery instructions](docs/MIGRATIONS.md) before applying changes.
+
+```sh
+npm run db:check
+npm run db:status
+npm run db:migrate
+npm run db:status
+npm run test:db
+```
+
+The database health endpoint returns 200 when its query succeeds and 503 when unavailable. The ordinary health check remains independent. The database tests use a disposable local cluster and synthetic data. Run `npm test` for the suite that requires no PostgreSQL installation.
+
+### Architecture and future saved reviews
 
 - [PostgreSQL schema and lifecycle](docs/DATABASE_DESIGN.md) covers ownership, jobs, retries and review decisions.
 - [Entity relationship diagram](docs/ER_DIAGRAM.md) follows one synthetic review from detection to export.

@@ -1,7 +1,9 @@
 const express = require('express');
 const { detect } = require('./rules');
+const { applicationDatabase } = require('./db/pool');
 
 const app = express();
+app.locals.database = applicationDatabase();
 app.disable('x-powered-by');
 
 // Serve only the public client files from this mixed source directory.
@@ -14,6 +16,14 @@ app.use('/api', (req, res, next) => {
   next();
 });
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.get('/api/health/db', async (req, res) => {
+  try {
+    await req.app.locals.database.check();
+    res.json({ status: 'ok' });
+  } catch {
+    res.status(503).json({ status: 'unavailable' });
+  }
+});
 
 app.post('/api/scan', express.json({ limit: '192kb' }), (req, res) => {
   if (!req.is('application/json')) {
@@ -37,8 +47,26 @@ app.use((err, req, res, next) => {
 
 if (require.main === module) {
   const port = Number(process.env.PORT || 3000);
-  const server = app.listen(port, '127.0.0.1', () => {
+  const server = app.listen(port, '127.0.0.1', error => {
+    if (error) {
+      console.error(error.code === 'EADDRINUSE'
+        ? 'Port already in use. Stop the existing server or set PORT to a free port.'
+        : 'Unable to start the local server.');
+      process.exitCode = 1;
+      return;
+    }
     console.log('Review Desk running at http://127.0.0.1:' + server.address().port);
   });
+  function shutdown() {
+    server.close(async () => {
+      try {
+        await app.locals.database.close();
+      } catch {
+        process.exitCode = 1;
+      }
+    });
+  }
+  process.once('SIGINT', shutdown);
+  process.once('SIGTERM', shutdown);
 }
 module.exports = app;
