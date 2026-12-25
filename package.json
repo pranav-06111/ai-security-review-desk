@@ -9,6 +9,8 @@
     "start": "node server.js",
     "test": "node --test",
     "test:db": "node --test db/testing/integration.js",
+    "test:auth": "node --test --test-concurrency=1 auth/testing/storage.js auth/testing/integration.js",
+    "sessions:cleanup": "node db/cleanup-sessions.js",
     "db:check": "node db/cli.js check",
     "db:migrate": "node db/cli.js migrate",
     "db:status": "node db/cli.js status"
