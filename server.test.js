@@ -18,9 +18,26 @@ function scan(body, type = 'application/json') {
 test('serves the UI and health check with private files excluded', async () => {
   assert.equal((await fetch(base)).status, 200);
   assert.deepEqual(await (await fetch(base + '/api/health')).json(), { status: 'ok' });
-  for (const path of ['/server.js', '/.git/config', '/.env', '/package.json']) {
+  for (const path of ['/server.js', '/.git/config', '/.env', '/package.json', '/.env.migration',
+    '/db/config.js', '/db/migrations/001_accounts.sql']) {
     assert.equal((await fetch(base + path)).status, 404);
   }
+});
+
+test('DB health hides failures and leaves scanning and server health independent', async t => {
+  const original = app.locals.database;
+  t.after(() => { app.locals.database = original; });
+  app.locals.database = { check: async () => { throw new Error('private synthetic detail'); } };
+  const unavailable = await fetch(base + '/api/health/db');
+  assert.equal(unavailable.status, 503);
+  assert.equal(unavailable.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await unavailable.json(), { status: 'unavailable' });
+  assert.deepEqual(await (await fetch(base + '/api/health')).json(), { status: 'ok' });
+  assert.equal((await scan(JSON.stringify({ text: 'maya@example.com' }))).status, 200);
+  app.locals.database = { check: async () => {} };
+  const ready = await fetch(base + '/api/health/db');
+  assert.equal(ready.status, 200);
+  assert.deepEqual(await ready.json(), { status: 'ok' });
 });
 
 test('returns offsets without echoing the input', async () => {
