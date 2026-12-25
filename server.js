@@ -1,10 +1,19 @@
 const express = require('express');
 const { detect } = require('./rules');
 const { applicationDatabase } = require('./db/pool');
+const { authRouter } = require('./auth/routes');
 
 const app = express();
 app.locals.database = applicationDatabase();
 app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+    'X-Frame-Options': 'DENY'
+  });
+  next();
+});
 
 // Serve only the public client files from this mixed source directory.
 for (const file of ['index.html', 'desk.js', 'rules.js', 'style.css']) {
@@ -15,6 +24,7 @@ app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 });
+app.use('/api/auth', authRouter());
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.get('/api/health/db', async (req, res) => {
   try {

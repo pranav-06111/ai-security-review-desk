@@ -1,6 +1,6 @@
 # PostgreSQL design for saved reviews
 
-**Phase 2.1 proposal.** A reviewer can choose to save an exact draft, return to the same highlighted passages and finish a review. Today [the browser](../desk.js) scans locally and [Express](../server.js) processes a separate request in memory. Both paths stay available without an account. Only an explicit, authenticated save would create a submission.
+**Phase 2.3 status.** The schema and [account API](AUTHENTICATION.md) are implemented. Saved reviews remain a proposal. A reviewer can choose to save an exact draft, return to the same highlighted passages and finish a review. Today [the browser](../desk.js) scans locally and [Express](../server.js) processes a separate request in memory. Both paths stay available without an account. Only an explicit, authenticated save would create a submission.
 
 [Current behavior](SPECIFICATION.md) · [Entity relationships](ER_DIAGRAM.md) · [Privacy and retention](DATA_PRIVACY.md)
 
@@ -22,12 +22,13 @@ Columns are required unless marked nullable. Use PostgreSQL `timestamptz` for in
 | Column | Type | Key or rule |
 | --- | --- | --- |
 | `id` | uuid | Primary key |
-| `username` | text | Unique, 3–32 lowercase ASCII letters, digits or underscores |
+| `username` | text | Unique internal identifier, 3–32 lowercase ASCII letters, digits or underscores |
+| `email` | text | Nullable, unique normalized ASCII address, maximum 254 bytes |
 | `password_hash` | text | Nonempty encoded Argon2id hash with parameters and salt |
 | `created_at` | timestamptz | Account creation |
 | `password_changed_at` | timestamptz | Initially creation time, never earlier |
 
-Normalize login names consistently before lookup and enforce the canonical form in the database. A username suffices for local login. Email, real name and a recovery service are outside this design.
+Migration 005 adds email for login. New accounts use a random internal username and an unverified email. Legacy rows retain null email and cannot be automatically linked.
 
 ### auth_sessions
 

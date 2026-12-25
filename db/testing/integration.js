@@ -22,7 +22,7 @@ after(async () => {
 
 test('status is read-only, migrations apply exactly once and a failed batch rolls back', async () => {
   const pending = await migrate(admin);
-  assert.equal(pending.length, 4);
+  assert.equal(pending.length, 5);
   assert.ok(pending.every(m => m.status === 'pending'));
   const schema = await admin.query("SELECT to_regnamespace('review_desk') AS name");
   assert.equal(schema.rows[0].name, null);
@@ -30,15 +30,15 @@ test('status is read-only, migrations apply exactly once and a failed batch roll
   assert.ok(applied.every(m => m.status === 'installed'));
   const history = () => admin.query('SELECT * FROM review_desk.schema_migrations ORDER BY name');
   const previous = (await history()).rows;
-  assert.equal(previous.length, 4);
+  assert.equal(previous.length, 5);
   assert.ok((await migrate(admin, true)).every(m => m.status === 'applied'));
   assert.deepEqual((await history()).rows, previous);
 
   const dir = path.join(cluster.root, 'fixtures');
   fs.cpSync(path.join(__dirname, '../migrations'), dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, '005_probe.sql'), 'CREATE TABLE review_desk.probe (id integer)');
-  fs.writeFileSync(path.join(dir, '006_fail.sql'), 'SELECT 1 / 0');
-  await assert.rejects(migrate(admin, true, dir), /006_fail/);
+  fs.writeFileSync(path.join(dir, '006_probe.sql'), 'CREATE TABLE review_desk.probe (id integer)');
+  fs.writeFileSync(path.join(dir, '007_fail.sql'), 'SELECT 1 / 0');
+  await assert.rejects(migrate(admin, true, dir), /007_fail/);
   assert.equal((await admin.query("SELECT to_regclass('review_desk.probe') AS name")).rows[0].name, null);
   assert.deepEqual((await history()).rows, previous);
   fs.appendFileSync(path.join(dir, '001_accounts.sql'), '\n-- changed');
@@ -73,6 +73,15 @@ const query = (sql, values) => runtime.query(sql, values);
 const reject = (code, sql, values) => assert.rejects(query(sql, values), { code });
 const account = 'INSERT INTO review_desk.users (username, password_hash) VALUES ($1, $2) RETURNING id';
 const hashFixture = '$argon2id$synthetic-format-only';
+test('nullable email preserves username accounts and enforces canonical uniqueness', async () => {
+  const sql = 'INSERT INTO review_desk.users (username, password_hash, email) VALUES ($1, $2, $3)';
+  await query(sql, ['legacy_one', hashFixture, null]);
+  await query(sql, ['legacy_two', hashFixture, null]);
+  await query(sql, ['new_one', hashFixture, 'new@example.org']);
+  await reject('23505', sql, ['new_two', hashFixture, 'new@example.org']);
+  await reject('23514', sql, ['mixed_case', hashFixture, 'New@example.org']);
+  await reject('42501', 'UPDATE review_desk.users SET email=NULL WHERE false');
+});
 const session = 'INSERT INTO review_desk.auth_sessions (user_id, token_digest) VALUES ($1, $2)';
 const submission = `INSERT INTO review_desk.scan_submissions
   (user_id, request_id, encrypted_text, key_version, text_units) VALUES ($1,$2,$3,$4,$5) RETURNING id`;

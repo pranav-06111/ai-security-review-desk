@@ -2,7 +2,7 @@
 
 [Table specifications](DATABASE_DESIGN.md) · [Privacy and retention](DATA_PRIVACY.md) · [Current review contract](SPECIFICATION.md)
 
-This diagram shows the proposed stored rows. Read down from a user to a submission, its job and the passages the owner can review. An account may have no saved scans.
+This diagram shows the schema through migration 005. Saved reviews remain a future feature. Read down from a user to a submission, its job and the passages the owner can review. An account may have no saved scans.
 
 ```mermaid
 erDiagram
@@ -15,6 +15,7 @@ erDiagram
     users {
         uuid id PK
         text username UK
+        text email UK "Nullable"
         text password_hash
         timestamptz created_at
         timestamptz password_changed_at
@@ -87,7 +88,7 @@ The moon occupies two UTF-16 units. The entire string occupies 64. All offsets b
 
 | Table | Example row |
 | --- | --- |
-| `users` | `id=U1`, `username=demo_reviewer`, `created_at=09:00`, `password_changed_at=09:00` |
+| `users` | `id=U1`, `username=demo_reviewer`, `email=demo@example.org`, `created_at=09:00`, `password_changed_at=09:00` |
 | `auth_sessions` | `user_id=U1`, `created_at=09:02`, `last_seen_at=09:06`, `expires_at=17:02` |
 | `scan_submissions` | `id=S1`, `user_id=U1`, `request_id=R1`, `key_version=1`, `text_units=64`, `created_at=09:03`, `expires_at=8 January 09:03` |
 | `scan_jobs` | `submission_id=S1`, `detector_version=rules-v1`, `status=succeeded`, `attempt_count=1`, `available_at=09:03`, `finished_at=09:03:01`, null lease and error |

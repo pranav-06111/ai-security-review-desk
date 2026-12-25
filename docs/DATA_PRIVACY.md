@@ -2,7 +2,7 @@
 
 [Schema and lifecycle](DATABASE_DESIGN.md) · [Example records](ER_DIAGRAM.md) · [Existing app](../README.md)
 
-**Design proposal.** The current browser keeps a draft in memory. The separate Express scan endpoint returns offsets and rule metadata without saving the draft. This document sets out how a future account holder could opt into saving a review. The controls below have yet to be implemented or tested against a database.
+**Design proposal.** The current browser keeps a draft in memory. The separate Express scan endpoint returns offsets and rule metadata without saving the draft. This document sets out how a future account holder could opt into saving a review. The [account and session controls](SESSION_SECURITY.md) are implemented in Phase 2.3. Saving reviews and automatic retention remain proposals.
 
 ## What the reviewer chooses
 
@@ -18,9 +18,9 @@ Keep local review the default. Before saving, show the expiry date and explain t
 
 ## Account and session boundary
 
-- Require only a canonical username and password. Use a maintained Argon2id implementation with a unique random salt per password. Store the encoded hash including parameters. Begin at 19 MiB, two iterations and one lane, then benchmark on the target laptop. Limit concurrent hashes and rate-limit login attempts. Rehash on a successful login when settings change. Follow [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
-- Generate a fresh 32-byte cryptographically random token at sign-in. Store only its SHA-256 digest in `auth_sessions`. Send the opaque token in a host-only `__Host-` cookie with `Secure`, `HttpOnly`, `SameSite=Strict` and path `/` over HTTPS. Keep it out of URLs, browser storage and application logs. Require a valid origin and anti-CSRF token for state changes. See [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
-- Reject a session after 30 minutes idle or 8 hours from issue, whichever comes first. Check both limits before updating `last_seen_at`. Rotation replaces the old session. Sign-out deletes the row and clears the cookie. A password change requires reauthentication and revokes all sessions. Return generic login errors.
+- Require a canonical email and password. The unverified address is stored in readable form for lookup. New accounts have random internal usernames. Use a maintained Argon2id implementation with a unique random salt per password. Store the encoded hash including parameters. Begin at 19 MiB, two iterations and one lane, then benchmark on the target laptop. Limit concurrent hashes and rate-limit login attempts. Rehash on a successful login when settings change. Follow [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+- Generate a fresh 32-byte cryptographically random token at sign-in. Store only its SHA-256 digest in `auth_sessions`. Send the opaque token in a host-only `__Host-` cookie with `Secure`, `HttpOnly`, `SameSite=Strict` and path `/` over HTTPS. Keep it out of URLs, browser storage and application logs. Require an exact origin and custom header for writes. Loopback HTTP cookies are available only in explicit development mode. See [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+- Reject a session after 30 minutes idle or 8 hours from issue, whichever comes first. Check both limits before updating `last_seen_at`. Rotation replaces the old session. Sign-out deletes the row and clears the cookie. A future password change requires reauthentication and revokes all sessions. Return generic login errors.
 - Resolve `user_id` from the verified session only. Scope history, open, decision, export, expiry changes and delete to the owning submission. Check its deadline in the same operation. For a finding, match both the submission and start offset. Treat missing, expired and foreign records alike. An opaque ID alone grants no access.
 - Use parameterized queries and a non-owner runtime role without schema administration. Reserve migrations for a separate role. Restrict mutation of account activity to inserts by the application and deletion by retention or account cascade. If additional services later access tables directly, evaluate PostgreSQL row policies before granting access.
 
@@ -34,7 +34,7 @@ A hash cannot reconstruct a draft. A stored masked copy cannot support undo, and
 4. Return the exact draft and saved choices over HTTPS with `Cache-Control: no-store`. Render as text. Use the saved detector version for labels. Clear the editor, preview and in-memory state on sign-out or account switch. Do not cache a saved draft in local storage, a service worker or browser history state.
 5. Generate a preview or final file from authorized data in memory. Recheck completion for download. Avoid temporary files and persistent reports. Stop holding plaintext references when the request finishes. Managed memory does not guarantee immediate erasure.
 
-The application can read drafts during processing. Encryption protects against a database-only disclosure of the original text. It cannot protect an unlocked screen or a compromised application with key access. Usernames, lengths, categories, positions, choices and activity times remain sensitive metadata.
+The application can read drafts during processing. Encryption protects against a database-only disclosure of the original text. It cannot protect an unlocked screen or a compromised application with key access. Email addresses, usernames, lengths, categories, positions, choices and activity times remain sensitive metadata.
 
 ## Retention and deletion
 
@@ -51,7 +51,7 @@ These are proposed configurable project defaults. They are independent of the cu
 
 Record a fixed expiry from creation. Reading, retrying and reviewing never extend it. Allow shortening the deadline or deleting now. If a policy limit decreases, shorten affected existing deadlines too. For an expired row awaiting purge, deny all access, including duplicate save responses.
 
-Run a small cleanup batch on startup and hourly while the application is running. Remove expired submissions, expired or idle sessions and old events. A powered-off laptop can delay physical cleanup. Check eligibility at read and write time regardless of scheduler health.
+For sessions, use the [manual cleanup command](SESSION_SECURITY.md). For future saved reviews, run a small cleanup batch on startup and hourly while the application is running. Remove expired submissions, expired or idle sessions and old events. A powered-off laptop can delay physical cleanup. Check eligibility at read and write time regardless of scheduler health.
 
 For **Delete scan**, verify ownership and hard-delete the submission in a transaction. Its job, findings and decisions cascade. The generic account activity has no submission key and expires separately. A worker already holding text must discard it and cannot reinsert a deleted parent. For **Delete account**, require fresh authentication, terminate sessions and delete the user with all dependent data. Neither action recalls previously delivered text or downloads.
 

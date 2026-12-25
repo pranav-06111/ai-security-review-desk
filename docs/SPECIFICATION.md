@@ -1,6 +1,6 @@
 # Project specification
 
-[AI Security Review Desk](../README.md) · Phase 1.5 · 25 December 2026
+[AI Security Review Desk](../README.md) · Phase 2.3
 
 ## Review contract
 
@@ -50,9 +50,13 @@ Use invented values only. Run the sample once with motion enabled and once with 
 | Paste only spaces | Run scan disabled |
 | Start over while scanning | The previous results never replace the new draft |
 
+## Optional backend services
+
+Phase 2.2 introduced [PostgreSQL](DATABASE_SETUP.md) and `GET /api/health/db`. Phase 2.3 adds the [authentication API](AUTH_API.md) and [database sessions](SESSION_SECURITY.md). The workspace does not contact these services. An account does not enable scan persistence.
+
 ## Proposed backend roadmap
 
-**Phase 2 · Storage and accounts.** Extend the local Express API with PostgreSQL. Associate submissions with authenticated accounts. Store a scan job separately from its findings so a finished scan can still need review. Define retention and deletion behavior before accepting real submissions.
+**Future saved reviews.** Associate submissions with authenticated accounts. Store a scan job separately from its findings so a finished scan can still need review. Define retention and deletion behavior before accepting real submissions.
 
 **Phase 3 · Automatic processing.** Let n8n claim queued jobs and ask the API to process them by ID. Keep response text out of workflow logs. Use an atomic claim, a recovery timeout, and one transaction for findings and completion. Retrying a job must preserve decisions and avoid duplicate findings.
 
