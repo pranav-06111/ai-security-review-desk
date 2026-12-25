@@ -27,6 +27,13 @@ function requireSession(config) {
 
 function authRouter(env = process.env, now = Date.now) {
   const router = express.Router();
+  // Fixed counters only. Do not persist failures or link them to submitted identifiers.
+  const counts = { registrations: 0, failedLogins: 0, throttled: 0, logoutAll: 0 };
+  router.activity = () => ({ ...counts });
+  function limited(res, seconds) {
+    counts.throttled++;
+    return throttle(res, seconds);
+  }
   let config, limit;
   try {
     config = settings(env);
@@ -39,7 +46,7 @@ function authRouter(env = process.env, now = Date.now) {
   router.use((req, res, next) => {
     const sessionRoute = ['/logout', '/logout-all'].includes(req.path);
     const retry = limit.ip((sessionRoute ? 'revoke:' : 'request:') + req.socket.remoteAddress);
-    if (retry) return throttle(res, retry);
+    if (retry) return limited(res, retry);
     next();
   });
   router.use(express.json({ limit: '4kb', inflate: false }));
@@ -49,14 +56,14 @@ function authRouter(env = process.env, now = Date.now) {
       const input = credentials(req.body);
       if (!input) return res.status(400).json({ error: 'Invalid email or password format.' });
       const retry = limit.account(operation, input.email);
-      if (retry) return throttle(res, retry);
+      if (retry) return limited(res, retry);
       req.body = input;
       next();
     };
   }
 
   router.post('/register', validate('register'), async (req, res) => {
-    await register(req.app.locals.database.getPool(), req.body);
+    if (await register(req.app.locals.database.getPool(), req.body)) counts.registrations++;
     res.status(202).json({ status: 'accepted' });
   });
 
@@ -64,7 +71,10 @@ function authRouter(env = process.env, now = Date.now) {
     const pool = req.app.locals.database.getPool();
     const account = await authenticate(pool, req.body);
     const token = account && await sessions.issue(pool, account, sessionDigest(req, config));
-    if (!token) return res.status(401).json({ error: 'Invalid email or password.' });
+    if (!token) {
+      counts.failedLogins++;
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
     setSession(res, config, token);
     res.json({ user: account.user });
   });
@@ -79,6 +89,7 @@ function authRouter(env = process.env, now = Date.now) {
       const key = sessionDigest(req, config);
       const revoked = key && await sessions.revoke(req.app.locals.database.getPool(), key, all);
       if (all && !revoked) return unauthorized(res);
+      if (all) counts.logoutAll++;
       clearSession(res, config);
       res.status(204).end();
     };
@@ -87,7 +98,7 @@ function authRouter(env = process.env, now = Date.now) {
   router.post('/logout-all', logout(true));
 
   router.use((error, req, res, next) => {
-    if (error instanceof Busy) return throttle(res, 1);
+    if (error instanceof Busy) return limited(res, 1);
     if ([400, 413, 415].includes(error.status)) {
       return res.status(error.status).json({ error: 'Invalid request body.' });
     }

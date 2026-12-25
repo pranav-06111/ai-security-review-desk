@@ -27,8 +27,9 @@ async function api(t, overrides = {}, now = Date.now, database = db) {
   await once(server, 'listening');
   t.after(() => new Promise(resolve => server.close(resolve)));
   const origin = 'http://127.0.0.1:' + server.address().port;
-  app.use('/api/auth', authRouter({ NODE_ENV: 'development', AUTH_ORIGIN: origin, ...overrides }, now));
-  return async (action, data = {}, cookie, headers = {}) => {
+  const router = authRouter({ NODE_ENV: 'development', AUTH_ORIGIN: origin, ...overrides }, now);
+  app.use('/api/auth', router);
+  const send = async (action, data = {}, cookie, headers = {}) => {
     const read = action === 'me';
     const requestHeaders = { origin, 'x-review-desk': '1', 'content-type': 'application/json', ...headers };
     if (cookie) requestHeaders.cookie = cookie;
@@ -44,6 +45,8 @@ async function api(t, overrides = {}, now = Date.now, database = db) {
     return { status: res.status, json: body ? JSON.parse(body) : null, set,
       cookie: set?.split(';')[0], retry: res.headers.get('retry-after') };
   };
+  send.activity = router.activity;
+  return send;
 }
 
 function account(name) {
@@ -112,6 +115,7 @@ test('unknown and incorrect credentials match, failures produce no audit rows or
   assert.equal(unknown.status, 401);
   assert.ok(!wrong.set && !unknown.set);
   assert.equal(await events(), before);
+  assert.deepEqual(send.activity(), { registrations: 1, failedLogins: 2, throttled: 0, logoutAll: 0 });
 });
 
 test('fresh cookies, fixation resistance, current user and idempotent logout', async t => {
@@ -165,6 +169,7 @@ test('independent devices, scoped logout-all and no client-selected target', asy
   for (const cookie of [two,three]) assert.equal((await send('me', {}, cookie)).status, 401);
   assert.equal((await send('logout-all', {}, three)).status, 401);
   assert.equal((await send('me', {}, other)).status, 200);
+  assert.equal(send.activity().logoutAll, 1);
 });
 
 test('idle and absolute expiration independently prevent revival and logout-all', async t => {
@@ -198,6 +203,7 @@ test('account and IP limits reject attempts, ignore forwarded IPs and recover', 
     assert.equal((await send(op, input)).status, op === 'login' ? 401 : 202);
   }
   const limited = await api(t, { AUTH_IP_LIMIT: '1' });
+  assert.equal(send.activity().throttled, 2);
   await limited('login', {});
   assert.equal((await limited('register', account('rate'), null, { 'x-forwarded-for': '192.0.2.1' })).status, 429);
 });
