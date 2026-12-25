@@ -1,6 +1,6 @@
 # Project specification
 
-[AI Security Review Desk](../README.md) · Phase 1 · 25 December 2026
+[AI Security Review Desk](../README.md) · Phase 1.5 · 25 December 2026
 
 ## Review contract
 
@@ -25,6 +25,15 @@ The scanner sorts matches by start position and merges overlapping ranges. The e
 
 The preview can open during review. Undecided and dismissed values stay visible. Download becomes available once every finding has a decision.
 
+## Local Express API
+
+The browser scans locally whether opened from disk or served by Express. The server listens on `127.0.0.1` and defaults to port 3000. It serves the four browser files and exposes two endpoints.
+
+- `GET /api/health` returns `{"status":"ok"}`.
+- `POST /api/scan` accepts a JSON object with a nonblank `text` string. It runs the same `detect()` function and returns `findings` with UTF-16 offsets and no original text. The API does not store submissions or review decisions.
+
+Malformed or blank input returns 400. Requests over the 192 KiB JSON body limit or the 30,000 UTF-16 code unit text limit return 413. Unsupported media types return 415.
+
 ## Acceptance checks
 
 Use invented values only. Run the sample once with motion enabled and once with the pause control active.
@@ -43,7 +52,7 @@ Use invented values only. Run the sample once with motion enabled and once with 
 
 ## Proposed backend roadmap
 
-**Phase 2 · API and storage.** Add a Node.js and Express API with PostgreSQL. Associate submissions with authenticated accounts. Store a scan job separately from its findings so a finished scan can still need review. Define retention and deletion behavior before accepting real submissions.
+**Phase 2 · Storage and accounts.** Extend the local Express API with PostgreSQL. Associate submissions with authenticated accounts. Store a scan job separately from its findings so a finished scan can still need review. Define retention and deletion behavior before accepting real submissions.
 
 **Phase 3 · Automatic processing.** Let n8n claim queued jobs and ask the API to process them by ID. Keep response text out of workflow logs. Use an atomic claim, a recovery timeout, and one transaction for findings and completion. Retrying a job must preserve decisions and avoid duplicate findings.
 

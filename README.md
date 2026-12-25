@@ -77,4 +77,4 @@ The browser workspace processes text in memory and makes no scan API requests. A
 
 The Express entry point is `server.js`. The API checks live in `server.test.js`.
 
-See the [project specification](docs/SPECIFICATION.md) for rule boundaries, manual tests, and the proposed Express, PostgreSQL, and n8n workflow.
+See the [project specification](docs/SPECIFICATION.md) for rule boundaries, manual tests, the local Express API, and future plans for PostgreSQL and n8n.
