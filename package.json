@@ -7,7 +7,10 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "db:check": "node db/cli.js check",
+    "db:migrate": "node db/cli.js migrate",
+    "db:status": "node db/cli.js status"
   },
   "dependencies": {
     "express": "5.3.0",
