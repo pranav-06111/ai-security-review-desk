@@ -2,6 +2,18 @@
 .env
 .env.*
 !.env.example
+!.env.migration.example
+.pgpass
+pgpass.conf
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.backup
+*.sql.gz
+*.local
+.secrets/
 
 # Local review exports
 reviewed-response*.txt
