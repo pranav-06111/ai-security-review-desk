@@ -47,7 +47,14 @@ app.use((err, req, res, next) => {
 
 if (require.main === module) {
   const port = Number(process.env.PORT || 3000);
-  const server = app.listen(port, '127.0.0.1', () => {
+  const server = app.listen(port, '127.0.0.1', error => {
+    if (error) {
+      console.error(error.code === 'EADDRINUSE'
+        ? 'Port already in use. Stop the existing server or set PORT to a free port.'
+        : 'Unable to start the local server.');
+      process.exitCode = 1;
+      return;
+    }
     console.log('Review Desk running at http://127.0.0.1:' + server.address().port);
   });
   function shutdown() {
