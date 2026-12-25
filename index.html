@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Security Review Desk</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="brand"><i></i>Review Desk</div><nav><button id="sample">Load sample</button><button id="fresh">New scan</button></nav></header>
+<main>
+<section class="hero"><h1>AI Security<br><em>Review Desk</em></h1><canvas aria-hidden="true"></canvas><button id="motion" aria-label="Pause motion">Ⅱ</button></section>
+<section class="workspace">
+<article>
+<div class="bar"><h2>AI response</h2><button id="edit">Edit text</button></div>
+<div class="paper">
+<textarea id="input" aria-label="AI response to scan" maxlength="30000" placeholder="Paste an AI response here…"></textarea>
+<div id="document" tabindex="0" hidden></div>
+<div id="beam" hidden></div>
+</div>
+<div class="actions"><small id="count"></small><button class="primary" id="scan"><i></i>Run scan</button></div>
+</article>
+<aside>
+<div class="bar"><h2>Findings <span id="total"></span></h2><small aria-live="polite" id="status"></small></div>
+<div id="results"></div>
+<div class="actions"><button id="preview">Redacted preview</button></div>
+</aside>
+</section>
+<footer>Scans run in this browser. Check the text for anything the rules missed.</footer>
+</main>
+<dialog aria-labelledby="title"><div class="bar"><h2 id="title">Redacted preview</h2><button onclick="this.closest('dialog').close()">Close</button></div><pre id="output"></pre><div class="actions"><small id="note"></small><button class="primary" id="download">Download .txt</button></div></dialog>
+<script src="rules.js"></script>
+<script src="desk.js"></script>
+</html>
