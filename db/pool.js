@@ -15,10 +15,14 @@ async function check(pool) {
 // Keep startup and browser-local scans independent of PostgreSQL.
 function applicationDatabase(load = readConfig) {
   let pool;
+  function getPool() {
+    pool ??= createPool(load());
+    return pool;
+  }
   return {
+    getPool,
     async check() {
-      pool ??= createPool(load());
-      await check(pool);
+      await check(getPool());
     },
     async close() {
       await pool?.end();
