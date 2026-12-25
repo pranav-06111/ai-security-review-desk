@@ -14,10 +14,11 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #a62a22;outline-of
 #fresh,#preview{background:var(--ink);color:white;padding:12px 19px}
 #fresh:before{content:'+';font-size:19px;line-height:1}
 nav{gap:10px}
-.hero{position:relative;padding:34px 0 36px;isolation:isolate}
+.hero{position:relative;padding:34px 0 36px;isolation:isolate;display:grid;grid-template-columns:max-content 1fr;column-gap:16px;container-type:inline-size}
 h1{margin:0;font-size:clamp(68px,7.7vw,108px);letter-spacing:-.085em;line-height:.88;font-weight:800}
 em{font:italic 1.08em/.87 Georgia,serif;letter-spacing:-.071em}
-canvas{position:absolute;width:59%;height:100%;right:0;top:0;z-index:-1}
+/* Keep the ribbon clear of the title when local fonts render wider. */
+canvas{position:absolute;grid-column:2;width:100%;max-width:55cqw;height:100%;right:0;top:0;z-index:-1}
 .workspace{display:grid;grid-template-columns:1.5fr 1fr;border:1px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--paper)}
 article,aside{min-width:0;display:flex;flex-direction:column}
 aside{border-left:1px solid var(--ink);background:#f7f5ed}
@@ -61,17 +62,17 @@ pre{margin:0;max-height:52vh;overflow:auto}
 [hidden]{display:none!important}
 @media(max-width:820px){
 .workspace{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid}
-#results{max-height:none}.paper{min-height:370px}canvas{width:44%}
+#results{max-height:none}.paper{min-height:370px}canvas{max-width:44cqw}
 }
 @media(max-width:600px){
 header,main{width:94%}header{height:65px}.brand{font-size:17px;gap:6px}nav{gap:0}nav button,#fresh{padding:9px 7px;font-size:13px}
-#fresh:before{display:none}.hero{padding:25px 0}h1{font-size:12.2vw}canvas{width:37%}
+#fresh:before{display:none}.hero{padding:25px 0}h1{font-size:12.2vw}canvas{max-width:37cqw}
 .bar,.actions{padding:0 15px}textarea,#document,pre{font-size:16px;padding:15px}
 .finding{padding:14px 15px}.primary{padding:13px 15px}.actions{min-height:70px}
 }
 @media(prefers-reduced-motion:reduce){#beam{animation:none;top:50%}}
-@media(min-width:821px){canvas{width:55%}#results{min-height:365px}}
-@media(min-width:601px) and (max-width:700px){canvas{width:39%}}
+@media(min-width:821px){#results{min-height:365px}}
+@media(min-width:601px) and (max-width:700px){canvas{max-width:39cqw}}
 #motion{position:absolute;right:0;bottom:10px;width:32px;height:32px;border-radius:50%;background:#f2f0e8;border:1px solid #ada99f;font-size:13px}
 @keyframes reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 @keyframes highlight{from{background:transparent;box-shadow:none}}
