@@ -1,0 +1,4 @@
+# Preserve MCP source bytes across checkouts, including Windows.
+**/code.html -text
+design-system/* -text
+assets/*.png binary
