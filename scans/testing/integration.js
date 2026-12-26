@@ -257,3 +257,63 @@ test('submission attempts are rate limited per account', async () => {
   assert.equal((await request(owner, '', draft())).status, 429);
   assert.equal((await request(other, '', draft())).status, 202);
 });
+
+test('expired retries cannot disclose or restore records pending cleanup', async () => {
+  const input = draft();
+  const id = await queue(input);
+  const active = await claim(pool);
+  await cluster.admin.query(`UPDATE review_desk.scan_submissions
+    SET created_at=now()-interval '7 days',expires_at=now() WHERE id=$1`, [id]);
+  assert.equal((await request(owner, '', input)).status, 409);
+  assert.equal((await request(owner, '/' + id, {}, 'DELETE')).status, 404);
+  assert.equal(await load(pool, active), undefined);
+  assert.equal(await publish(pool, active, analyze(text)), false);
+  assert.equal(await cleanup(pool), 1);
+  assert.equal(await job(id), undefined);
+});
+
+test('publication rolls back the entire batch when success cannot commit', async () => {
+  const id = await queue();
+  const active = await claim(pool);
+  await cluster.admin.query('REVOKE UPDATE (finished_at) ON review_desk.scan_jobs FROM review_desk_app');
+  try {
+    await assert.rejects(publish(pool, active, analyze(text)), { code: '42501' });
+    assert.equal((await job(id)).status, 'running');
+    assert.equal((await request(owner, '/' + id + '/findings')).body.findings.length, 0);
+  } finally {
+    await cluster.admin.query('GRANT UPDATE (finished_at) ON review_desk.scan_jobs TO review_desk_app');
+  }
+  assert.equal(await publish(pool, active, analyze(text)), true);
+});
+
+test('parallel recovery after the third interruption records only one failure', async () => {
+  const id = await queue();
+  await claim(pool);
+  await pool.query(`UPDATE review_desk.scan_jobs SET attempt_count=3,
+    available_at=now()-interval '2 minutes',lease_until=now()-interval '1 second'
+    WHERE submission_id=$1`, [id]);
+  await Promise.all([recover(pool), recover(pool)]);
+  const failed = await job(id);
+  assert.equal(failed.status, 'failed');
+  assert.equal(failed.error_code, 'timeout');
+  const events = await pool.query(`SELECT 1 FROM review_desk.audit_events
+    WHERE user_id=$1 AND event_type='scan_failed'`, [(await request(owner, 'auth/me')).body.user.id]);
+  assert.equal(events.rowCount, 1);
+});
+
+test('missing configuration and database failures return only a generic service error', async () => {
+  const input = draft();
+  const id = await queue(input);
+  online = false;
+  assert.equal((await request(other, '/' + id)).status, 404);
+  assert.equal((await request(owner, '/' + id + '/status')).status, 200);
+  const getPool = db.getPool;
+  db.getPool = () => { throw new Error('internal database diagnostic'); };
+  try {
+    const result = await request(owner, '', input);
+    assert.equal(result.status, 503);
+    assert.deepEqual(result.body, { error: 'Saved scans unavailable.' });
+  } finally {
+    db.getPool = getPool;
+  }
+});
