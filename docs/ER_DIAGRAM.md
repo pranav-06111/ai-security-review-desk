@@ -2,7 +2,7 @@
 
 [Table specifications](DATABASE_DESIGN.md) · [Privacy and retention](DATA_PRIVACY.md) · [Current review contract](SPECIFICATION.md)
 
-This diagram shows the schema through migration 005. Saved reviews remain a future feature. Read down from a user to a submission, its job and the passages the owner can review. An account may have no saved scans.
+This diagram shows the schema through migration 005. Phase 2.4 implements [saved scans](SCAN_PERSISTENCE.md). The decision edits and export in the example are illustrative future steps. Read down from a user to a submission, its job and the passages the owner can review. An account may have no saved scans.
 
 ```mermaid
 erDiagram

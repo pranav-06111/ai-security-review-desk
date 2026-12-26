@@ -1,6 +1,6 @@
 # Local PostgreSQL setup on Windows
 
-Phase 2.2 adds a connection check and the [database schema](DATABASE_DESIGN.md). It does not save submitted drafts. The browser can still open [index.html](../index.html) directly. The Express scan endpoint stays in memory even when PostgreSQL is available.
+Phase 2.2 adds a connection check and the [database schema](DATABASE_DESIGN.md). Phase 2.4 uses the same schema for [explicit authenticated saves](SCAN_PERSISTENCE.md). The browser can still open [index.html](../index.html) directly. The Express scan endpoint stays in memory even when PostgreSQL is available.
 
 ## 1. Check the existing installation
 

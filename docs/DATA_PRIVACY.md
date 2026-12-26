@@ -2,7 +2,7 @@
 
 [Schema and lifecycle](DATABASE_DESIGN.md) · [Example records](ER_DIAGRAM.md) · [Existing app](../README.md)
 
-**Design proposal.** The current browser keeps a draft in memory. The separate Express scan endpoint returns offsets and rule metadata without saving the draft. This document sets out how a future account holder could opt into saving a review. The [account and session controls](SESSION_SECURITY.md) are implemented in Phase 2.3. Saving reviews and automatic retention remain proposals.
+**Phase 2.4.** See [saved scans](SCAN_PERSISTENCE.md) for implemented behavior. The browser stays local. Saved-review UI, decision edits, retention shortening and server export are future requirements.
 
 ## What the reviewer chooses
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Scan in the browser | No draft or findings | Nothing in the service |
 | Use the existing scan API | The submitted text for in-memory detection | No submission or job |
-| Save a review in the proposed service | The exact draft, a random request ID and the chosen lifetime over HTTPS | One encrypted draft, its job and finding metadata, plus account activity |
+| Save a review via the authenticated API | The exact draft, a random request ID and the chosen lifetime over HTTPS | One encrypted draft, its job and finding metadata, plus account activity |
 | Open a saved review | A session cookie and the requested identifier | Existing records and a minimal access event |
 | Export | A saved review request if using the service | A user-controlled local file and a minimal event for server-generated exports |
 
@@ -29,7 +29,7 @@ Keep local review the default. Before saving, show the expiry date and explain t
 A hash cannot reconstruct a draft. A stored masked copy cannot support undo, and duplicated matched strings create extra places to leak information. Keep one encrypted original for the time the user chooses.
 
 1. Validate the received string and encode it losslessly as UTF-8. Encrypt in the application with a maintained authenticated encryption implementation such as AES-256-GCM. Use a fresh unique nonce for each encryption under a key and enforce the library's per-key limits. Bind an unambiguous encoding of the owner ID, submission ID, format and key version as authenticated associated data. Store the nonce and tag alongside the ciphertext. Follow [OWASP cryptographic storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html).
-2. Keep versioned keys outside PostgreSQL, Git, the web root, synced folders and database backups. For a local deployment, use a restricted OS secret store. Rotate by writing new saves with the new key and retaining old keys only while required to read retained data. Keep any recovery material separately protected. Missing keys or failed authentication must block viewing and export. Never fall back to storing plaintext.
+2. Keep versioned keys outside PostgreSQL, Git, the web root, synced folders and database backups. For a local deployment, use the [restricted local key file](ENCRYPTION.md). Rotate by writing new saves with the new key and retaining old keys only while required to read retained data. Keep any recovery material separately protected. Missing keys or failed authentication must block viewing and export. Never fall back to storing plaintext.
 3. List only IDs, dates, job state and derived progress for the signed-in owner. Omit excerpts, matched strings, tokens, hashes and ciphertext. Open an individual review only after an explicit request. Validate access before decryption and check integrity, exact UTF-16 length and span boundaries before release.
 4. Return the exact draft and saved choices over HTTPS with `Cache-Control: no-store`. Render as text. Use the saved detector version for labels. Clear the editor, preview and in-memory state on sign-out or account switch. Do not cache a saved draft in local storage, a service worker or browser history state.
 5. Generate a preview or final file from authorized data in memory. Recheck completion for download. Avoid temporary files and persistent reports. Stop holding plaintext references when the request finishes. Managed memory does not guarantee immediate erasure.
@@ -51,7 +51,7 @@ These are proposed configurable project defaults. They are independent of the cu
 
 Record a fixed expiry from creation. Reading, retrying and reviewing never extend it. Allow shortening the deadline or deleting now. If a policy limit decreases, shorten affected existing deadlines too. For an expired row awaiting purge, deny all access, including duplicate save responses.
 
-For sessions, use the [manual cleanup command](SESSION_SECURITY.md). For future saved reviews, run a small cleanup batch on startup and hourly while the application is running. Remove expired submissions, expired or idle sessions and old events. A powered-off laptop can delay physical cleanup. Check eligibility at read and write time regardless of scheduler health.
+For sessions, use the [manual cleanup command](SESSION_SECURITY.md). The [worker](BACKGROUND_WORKER.md) cleans expired scans on startup and hourly. Sessions and audit retention need separate maintenance. Expiry checks remain active during downtime.
 
 For **Delete scan**, verify ownership and hard-delete the submission in a transaction. Its job, findings and decisions cascade. The generic account activity has no submission key and expires separately. A worker already holding text must discard it and cannot reinsert a deleted parent. For **Delete account**, require fresh authentication, terminate sessions and delete the user with all dependent data. Neither action recalls previously delivered text or downloads.
 

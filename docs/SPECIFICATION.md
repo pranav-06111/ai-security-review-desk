@@ -1,6 +1,6 @@
 # Project specification
 
-[AI Security Review Desk](../README.md) · Phase 2.3
+[AI Security Review Desk](../README.md) · Phase 2.4
 
 ## Review contract
 
@@ -27,10 +27,10 @@ The preview can open during review. Undecided and dismissed values stay visible.
 
 ## Local Express API
 
-The browser scans locally whether opened from disk or served by Express. The server listens on `127.0.0.1` and defaults to port 3000. It serves the four browser files and exposes two endpoints.
+The browser scans locally whether opened from disk or served by Express. The server listens on `127.0.0.1` and defaults to port 3000. It serves the four browser files and includes two public scanner endpoints.
 
 - `GET /api/health` returns `{"status":"ok"}`.
-- `POST /api/scan` accepts a JSON object with a nonblank `text` string. It runs the same `detect()` function and returns `findings` with UTF-16 offsets and no original text. The API does not store submissions or review decisions.
+- `POST /api/scan` accepts a JSON object with a nonblank `text` string. It runs the same `detect()` function and returns `findings` with UTF-16 offsets and no original text. This endpoint stores no submissions or decisions.
 
 Malformed or blank input returns 400. Requests over the 192 KiB JSON body limit or the 30,000 UTF-16 code unit text limit return 413. Unsupported media types return 415.
 
@@ -52,11 +52,11 @@ Use invented values only. Run the sample once with motion enabled and once with 
 
 ## Optional backend services
 
-Phase 2.2 introduced [PostgreSQL](DATABASE_SETUP.md) and `GET /api/health/db`. Phase 2.3 adds the [authentication API](AUTH_API.md) and [database sessions](SESSION_SECURITY.md). The workspace does not contact these services. An account does not enable scan persistence.
+Phase 2.2 introduced [PostgreSQL](DATABASE_SETUP.md) and `GET /api/health/db`. Phase 2.3 adds the [authentication API](AUTH_API.md) and [database sessions](SESSION_SECURITY.md). The workspace does not contact these services. Signing in never saves a browser draft automatically.
 
-## Proposed backend roadmap
+## Saved scans and future work
 
-**Future saved reviews.** Associate submissions with authenticated accounts. Store a scan job separately from its findings so a finished scan can still need review. Define retention and deletion behavior before accepting real submissions.
+**Phase 2.4 implemented.** [Explicit saved scans](SCAN_PERSISTENCE.md) use a PostgreSQL worker. The browser remains independent. Server-side review decisions and exports remain future work.
 
 **Phase 3 · Automatic processing.** Let n8n claim queued jobs and ask the API to process them by ID. Keep response text out of workflow logs. Use an atomic claim, a recovery timeout, and one transaction for findings and completion. Retrying a job must preserve decisions and avoid duplicate findings.
 
