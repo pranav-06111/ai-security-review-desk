@@ -81,7 +81,7 @@ See the [project specification](docs/SPECIFICATION.md) for rule boundaries, manu
 
 ## Optional PostgreSQL setup
 
-Phase 2.2 adds a PostgreSQL connection pool, migrations and [database health](http://127.0.0.1:3000/api/health/db). Browser scans and the Express scan endpoint still work without PostgreSQL. Neither saves drafts. Saved reviews remain future work.
+Phase 2.2 adds a PostgreSQL connection pool, migrations and [database health](http://127.0.0.1:3000/api/health/db). Browser scans and the Express scan endpoint still work without PostgreSQL. Neither saves drafts.
 
 Follow the [Windows setup guide](docs/DATABASE_SETUP.md) to configure the app and migration owner separately. Read [migration and recovery instructions](docs/MIGRATIONS.md) before applying changes.
 
@@ -105,8 +105,21 @@ Phase 2.3 adds registration, login, current-user lookup, logout and logout acros
 
 Run `npm run test:auth` for isolated integration tests. Email ownership verification, recovery and deployment are outside this release.
 
-### Architecture and future saved reviews
+## Optional encrypted saved scans
+
+Phase 2.4 adds an authenticated backend API. The browser workspace never calls it.
+After database and authentication setup, run `npm.cmd run encryption:init` once.
+Start Express in development mode and run `npm.cmd run worker` in a second terminal.
+Run `npm.cmd run test:scans` for isolated integration checks.
+
+- [Setup and lifecycle](docs/SCAN_PERSISTENCE.md)
+- [API requests and responses](docs/SCAN_API.md)
+- [Encryption and key backup](docs/ENCRYPTION.md)
+- [Worker and recovery](docs/BACKGROUND_WORKER.md)
+- [Expiration and cleanup](docs/DATA_RETENTION.md)
+
+### Architecture
 
 - [PostgreSQL schema and lifecycle](docs/DATABASE_DESIGN.md) covers ownership, jobs, retries and review decisions.
 - [Entity relationship diagram](docs/ER_DIAGRAM.md) follows one synthetic review from detection to export.
-- [Data privacy and retention](docs/DATA_PRIVACY.md) explains how saving, reopening and deleting a review would work.
+- [Data privacy and retention](docs/DATA_PRIVACY.md) explains how saving, reopening and deleting a review work.

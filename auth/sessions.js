@@ -87,4 +87,4 @@ function cleanup(pool) {
   return pool.query(`DELETE FROM review_desk.auth_sessions WHERE NOT (${active})`);
 }
 
-module.exports = { issue, currentUser, revoke, cleanup };
+module.exports = { issue, currentUser, revoke, cleanup, transaction, audit };

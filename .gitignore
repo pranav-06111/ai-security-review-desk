@@ -1,4 +1,5 @@
 # Local configuration
+scan-keys.json
 .env
 .env.*
 !.env.example

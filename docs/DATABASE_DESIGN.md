@@ -1,12 +1,12 @@
 # PostgreSQL design for saved reviews
 
-**Phase 2.3 status.** The schema and [account API](AUTHENTICATION.md) are implemented. Saved reviews remain a proposal. A reviewer can choose to save an exact draft, return to the same highlighted passages and finish a review. Today [the browser](../desk.js) scans locally and [Express](../server.js) processes a separate request in memory. Both paths stay available without an account. Only an explicit, authenticated save would create a submission.
+**Phase 2.4 status.** [Explicit authenticated saves](SCAN_PERSISTENCE.md), processing, retrieval and deletion are implemented through migration 005. Review edits and server-side exports below describe future behavior. Anonymous scans remain independent.
 
 [Current behavior](SPECIFICATION.md) · [Entity relationships](ER_DIAGRAM.md) · [Privacy and retention](DATA_PRIVACY.md)
 
 ## Why six tables
 
-Use one PostgreSQL database and one application service. Start with a small connection pool and one worker in the application process. PostgreSQL can hold the queue on an 8 GB laptop. No separate broker, cache, extension or model server is needed.
+Use one PostgreSQL database and one application service. Start with a small connection pool and one separately started Node worker. PostgreSQL can hold the queue on an 8 GB laptop. No separate broker, cache, extension or model server is needed.
 
 - Each user owns sessions, submissions and account audit events. Jobs and findings inherit ownership through the submission.
 - One immutable submission has one logical job. They share an ID, but separate tables keep the encrypted response out of routine queue queries and allow retries to update a small row.

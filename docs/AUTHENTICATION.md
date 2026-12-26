@@ -69,4 +69,4 @@ Unit and public API tests need no database. The database and authentication suit
 | 429 | Wait for the indicated interval. Use the isolated tests for repeated experiments. |
 | Native binding fails to load | Use the supported x64 Node installation on Windows and rerun `npm.cmd ci` on that machine. |
 
-This is a single-instance development implementation. Before public deployment, review TLS termination and proxy trust, introduce a shared limiter if scaling, validate email ownership before relying on it, define account recovery and deletion, plan audit retention and test incident response. No email delivery, MFA, federated login or saved-review API is included.
+This is a single-instance development implementation. Before public deployment, review TLS termination and proxy trust, introduce a shared limiter if scaling, validate email ownership before relying on it, define account recovery and deletion, plan audit retention and test incident response. Email delivery, MFA and federated login remain future work. See the [saved scan API](SCAN_API.md) for session usage.

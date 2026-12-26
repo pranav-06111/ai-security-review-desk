@@ -7,7 +7,11 @@
   },
   "scripts": {
     "start": "node server.js",
+    "encryption:init": "node scans/keys.js",
+    "worker": "node scans/worker.js",
+    "scans:cleanup": "node scans/cleanup.js",
     "test": "node --test",
+    "test:scans": "node --test scans/testing/integration.js",
     "test:db": "node --test db/testing/integration.js",
     "test:auth": "node --test --test-concurrency=1 auth/testing/storage.js auth/testing/integration.js",
     "sessions:cleanup": "node db/cleanup-sessions.js",
