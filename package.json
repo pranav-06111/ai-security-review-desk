@@ -7,6 +7,7 @@
   },
   "scripts": {
     "start": "node server.js",
+    "encryption:init": "node scans/keys.js",
     "test": "node --test",
     "test:db": "node --test db/testing/integration.js",
     "test:auth": "node --test --test-concurrency=1 auth/testing/storage.js auth/testing/integration.js",
