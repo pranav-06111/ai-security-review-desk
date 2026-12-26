@@ -1,0 +1,8 @@
+# Future frontend implementation
+
+1. Select the matching family, device and state in the [inventory](SCREEN_INVENTORY.md). Use approved Stitch designs as the visual source of truth. Preserve typography, colors, spacing, dimensions, responsive behavior, components, borders, iconography, shadows and the creative red ribbon. Avoid automatic redesign or aesthetic improvements.
+2. Inspect the source as text. Reuse original structures and styles wherever safe and compatible. Keep this archive immutable and outside application routes. Review third-party delivery, licensing and script behavior before integrating anything. Use the [design tokens](DESIGN_SYSTEM.md) and [motion references](MOTION_SPECIFICATIONS.md), including reduced motion, pointer behavior and pause controls.
+3. Preserve anonymous browser-local scanning, rule boundaries, selective redaction, keyboard interaction and TXT export. Connect account controls to the [authentication API](../AUTH_API.md) and explicit saves to the [encrypted scan API](../SCAN_API.md). Preserve session protections, encryption and worker behavior. Replace synthetic data and simulated delays with real responses without changing layout. Keep unsupported actions separate from existing API capabilities.
+4. Obtain original full screenshots from Stitch before visual sign-off. Compare each implementation at the recorded dimensions, then check intermediate widths, keyboard focus, errors, loading, dialogs, reduced motion and every available alternate state. Confirm the original ribbon and scan sweep still work. Ask for review of missing variants or conflicts before making visual decisions.
+
+This handoff adds no application integration.
