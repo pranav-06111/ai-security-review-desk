@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in (Refined) — AI Security Review Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97c585bb57bf3305===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ribbon-red': '#EF3824',
+        'accent-crimson': '#920500',
+        'accent-soft': '#FCECE8',
+        'on-accent-soft': '#680300',
+        'token-highlight': '#FAD3C6',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#C82315',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F5F3EE',
+        'light-on-surface': '#181816',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDEAE2',
+        'light-surface-container': '#E5E1D8',
+        'light-on-surface-variant': '#5E5C56',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#D6D2C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#1B5E20',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter Tight"', 'sans-serif'],
+        'label': ['"Inter Tight"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+        'metric': ['"Inter Tight"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'metric-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'input-focus': '220ms',
+        'surface-enter': '480ms',
+        'dropdown-enter': '200ms',
+        'counter-up': '750ms',
+        'chart-draw': '1000ms',
+        'row-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'input-focus': '0ms',
+        'surface-enter': '0ms',
+        'dropdown-enter': '0ms',
+        'counter-up': '100ms',
+        'chart-draw': '150ms',
+        'row-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'input-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'dropdown-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'counter-up': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'row-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes scanSweepX {
+      0% { transform: translateX(-100%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(400%); opacity: 0; }
+    }
+    .scan-progress-bar { animation: scanSweepX 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    @keyframes editorialReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-enter { animation: editorialReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .scan-progress-bar { animation: none; transform: translateX(0); opacity: 0.7; }
+      .reveal-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-token-highlight selection:text-light-on-surface">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="w-full border-b border-light-primary/80 bg-light-surface">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ribbon-red rounded">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-ribbon-red transition-transform duration-state-change group-hover:scale-105">
+            <path d="M4 5V19M20 5V19M4 12H10M14 12H20M4 5H7M17 5H20M4 19H7M17 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">Review Desk</span>
+        </a>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Continue without an account →</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Asymmetric Split Screen: 58% Visual / 42% Auth -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 max-w-[1440px] w-full mx-auto">
+      <!-- Left Creative Visual Area (7 of 12 cols ~ 58%) -->
+      <section aria-label="Brand visual" class="lg:col-span-7 relative flex flex-col justify-between p-page-margin border-b lg:border-b-0 lg:border-r border-light-outline-variant overflow-hidden min-h-[600px]">
+        <!-- Top Index -->
+        <div class="relative z-10 flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tracking-widest uppercase">01 / ACCESS</span>
+          <span id="scan-coord-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SCAN_X 0.28 · AI SECURITY REVIEW DESK</span>
+        </div>
+
+        <!-- Editorial Statement: Positioned cleanly in upper-middle band so the ribbon never crosses behind the letters -->
+        <div class="relative z-10 pt-gutter-xl pb-gutter-md max-w-xl reveal-enter">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+            Your reviews.
+            <span class="font-editorial text-editorial-lg italic font-medium block mt-gutter-xs">Under your control.</span>
+          </h1>
+          <p data-design-text-token="body-lg" class="mt-gutter-lg font-body text-body-lg text-light-on-surface-variant max-w-md text-pretty">
+            Access your encrypted scans and continue your security reviews.
+          </p>
+        </div>
+
+        <!-- Dedicated Sculptural Ribbon Zone (arcs cleanly below typography with 30 layered strands + luminous scanning beam) -->
+        <div class="relative flex-1 min-h-[260px] w-full pointer-events-none" aria-hidden="true">
+          <canvas id="login-ribbon-canvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Bottom Subtle Technical Note -->
+        <div class="relative z-10 flex items-center justify-between border-t border-light-outline-variant/70 pt-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">AES-256-GCM SAVED WORKSPACE</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent">● SIGNAL READY</span>
+        </div>
+      </section>
+
+      <!-- Right Authentication Area (5 of 12 cols ~ 42%) -->
+      <section aria-label="Sign in form" class="lg:col-span-5 flex flex-col justify-center px-page-margin py-section bg-light-surface">
+        <div class="w-full max-w-md mx-auto reveal-enter">
+          <div class="mb-gutter-xl">
+            <div class="flex items-center justify-between mb-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent tracking-widest uppercase">SECURE ACCESS</span>
+              <button id="preview-loading-btn" type="button" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface underline underline-offset-4">Preview loading</button>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Welcome back.</h2>
+            <p data-design-text-token="body-md" class="mt-gutter-xs text-body-md text-light-on-surface-variant">Sign in to your security workspace.</p>
+          </div>
+
+          <!-- Form with refined vertical spacing -->
+          <form id="login-form" class="flex flex-col gap-gutter-lg" novalidate>
+            <!-- Email -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+              <input id="login-email" type="email" placeholder="maya.kapoor@reviewdesk.sec" autocomplete="email" inputmode="email" required class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/50 transition-colors duration-input-focus ease-input-focus focus:outline-none focus:border-ribbon-red focus:ring-1 focus:ring-ribbon-red">
+              <span id="login-email-error" role="alert" data-design-text-token="body-sm" class="text-body-sm text-light-error" hidden>Enter a valid email address.</span>
+            </label>
+
+            <!-- Password -->
+            <div data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-sm">
+              <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required class="w-full pl-gutter-md pr-11 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/50 transition-colors duration-input-focus ease-input-focus focus:outline-none focus:border-ribbon-red focus:ring-1 focus:ring-ribbon-red">
+                <button id="toggle-login-password" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Show password" class="absolute right-1.5 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ribbon-red">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="login-password-error" role="alert" data-design-text-token="body-sm" class="text-body-sm text-light-error" hidden>Password must be at least 15 characters.</span>
+            </div>
+
+            <!-- Authentication Loading State -->
+            <div id="login-scan-progress" class="flex flex-col gap-gutter-xs py-gutter-xs" hidden>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent">VERIFYING WORKSPACE KEY</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">TLS 1.3</span>
+              </div>
+              <div class="w-full h-0.5 bg-light-outline-variant overflow-hidden rounded-full">
+                <div class="w-1/4 h-full bg-ribbon-red scan-progress-bar"></div>
+              </div>
+            </div>
+
+            <!-- Success Banner -->
+            <div id="login-success-banner" class="p-gutter-md rounded-md bg-accent-soft border border-ribbon-red/40 flex items-center justify-between" hidden>
+              <div>
+                <span data-design-text-token="label-md" class="block font-label text-label-md text-on-accent-soft">Workspace unlocked</span>
+                <span data-design-text-token="body-sm" class="block text-body-sm text-on-accent-soft/80">Transitioning to your security overview…</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-accent">OK</span>
+            </div>
+
+            <!-- Primary CTA -->
+            <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ribbon-red focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+              <span data-design-text-token="label-lg">Sign in ↗</span>
+            </button>
+          </form>
+
+          <!-- Secondary Navigation -->
+          <div class="mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+              New here? <a href="../register-desktop-refined/RegistrationRefined.html" class="font-medium text-light-on-surface underline decoration-light-outline-variant underline-offset-4 hover:decoration-ribbon-red hover:text-light-accent transition-colors duration-state-change">Create an account.</a>
+            </p>
+            <a href="#" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change inline-flex items-center gap-gutter-xs w-fit">
+              Continue without an account →
+            </a>
+          </div>
+
+          <p data-design-text-token="mono-sm" class="mt-gutter-xl font-mono text-mono-sm text-light-on-surface-variant">
+            Anonymous scans stay in your browser.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const pwInput = document.getElementById('login-password');
+      const pwToggle = document.getElementById('toggle-login-password');
+      if (pwInput && pwToggle) {
+        pwToggle.addEventListener('click', function () {
+          const isHidden = pwInput.type === 'password';
+          pwInput.type = isHidden ? 'text' : 'password';
+          pwToggle.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+          pwToggle.querySelector('span').textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('login-email');
+      const emailErr = document.getElementById('login-email-error');
+      const pwErr = document.getElementById('login-password-error');
+      const progress = document.getElementById('login-scan-progress');
+      const successBanner = document.getElementById('login-success-banner');
+      const submitBtn = document.getElementById('login-submit-btn');
+      const previewBtn = document.getElementById('preview-loading-btn');
+
+      if (previewBtn) {
+        previewBtn.addEventListener('click', function () {
+          const show = progress.hidden;
+          progress.hidden = !show;
+          submitBtn.disabled = show;
+          submitBtn.querySelector('span').textContent = show ? 'Signing in…' : 'Sign in ↗';
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+          const validPw = pwInput.value.length >= 15;
+          emailErr.hidden = validEmail;
+          emailInput.setAttribute('aria-invalid', String(!validEmail));
+          pwErr.hidden = validPw;
+          pwInput.setAttribute('aria-invalid', String(!validPw));
+          if (!validEmail || !validPw) return;
+
+          submitBtn.disabled = true;
+          submitBtn.querySelector('span').textContent = 'Signing in…';
+          progress.hidden = false;
+          successBanner.hidden = true;
+          setTimeout(function () {
+            progress.hidden = true;
+            successBanner.hidden = false;
+            submitBtn.querySelector('span').textContent = 'Signed in ✓';
+          }, 1000);
+        });
+      }
+
+      // Richer 30-strand layered 3D ribbon positioned cleanly in the lower visual zone
+      const canvas = document.getElementById('login-ribbon-canvas');
+      const readout = document.getElementById('scan-coord-readout');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, phase = 0.45, targetMouseY = 0.5, mouseY = 0.5, scanX = 0.28;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      canvas.parentElement.parentElement.addEventListener('mousemove', function (e) {
+        const rect = canvas.getBoundingClientRect();
+        targetMouseY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(rect.height, 1)));
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        mouseY += (targetMouseY - mouseY) * 0.08;
+        const strands = 30;
+        const steps = 110;
+        const baseCy = height * 0.52 + (mouseY - 0.5) * 18;
+        const amp = Math.min(height * 0.28, 86);
+        const halfThick = Math.min(height * 0.24, 68);
+
+        for (let s = 0; s < strands; s++) {
+          const norm = (s / (strands - 1)) * 2 - 1;
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const x = t * (width + 40) - 20;
+            const wave = Math.sin(t * Math.PI * 2.2 + phase) * amp
+                       + Math.cos(t * Math.PI * 1.1 - phase * 0.55) * (amp * 0.28);
+            const twist = Math.sin(t * Math.PI * 2.6 + phase * 0.8);
+            const y = baseCy + wave + norm * halfThick * twist;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          const zDepth = Math.abs(norm);
+          ctx.strokeStyle = zDepth > 0.68
+            ? 'rgba(146, 5, 0, 0.44)'
+            : zDepth > 0.35
+              ? 'rgba(200, 35, 21, 0.72)'
+              : 'rgba(239, 56, 36, 0.9)';
+          ctx.lineWidth = zDepth > 0.68 ? 0.9 : 1.25;
+          ctx.stroke();
+        }
+
+        // Crisp luminous red scanning sweep + edge ticks
+        const sx = scanX * width;
+        const grad = ctx.createLinearGradient(sx - 48, 0, sx + 2, 0);
+        grad.addColorStop(0, 'rgba(239, 56, 36, 0)');
+        grad.addColorStop(1, 'rgba(239, 56, 36, 0.14)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(sx - 48, 0, 50, height);
+
+        ctx.beginPath();
+        ctx.moveTo(sx, 0);
+        ctx.lineTo(sx, height);
+        ctx.strokeStyle = 'rgba(239, 56, 36, 0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Top & bottom tick marks
+        ctx.fillStyle = '#EF3824';
+        ctx.fillRect(sx - 3, 0, 6, 3);
+        ctx.fillRect(sx - 3, height - 3, 6, 3);
+
+        if (readout && !reducedMotion) {
+          readout.textContent = 'SCAN_X ' + Math.max(0, Math.min(1, scanX)).toFixed(2) + ' · AI SECURITY REVIEW DESK';
+        }
+
+        if (!reducedMotion) {
+          phase += 0.0065;
+          scanX += 0.0022;
+          if (scanX > 1.08) scanX = -0.08;
+          requestAnimationFrame(draw);
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+  </script>
+
+
+</body></html>

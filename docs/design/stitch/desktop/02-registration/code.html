@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account (Refined) — AI Security Review Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97c585bb57bf3305===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ribbon-red': '#EF3824',
+        'accent-crimson': '#920500',
+        'accent-soft': '#FCECE8',
+        'on-accent-soft': '#680300',
+        'token-highlight': '#FAD3C6',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#C82315',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F5F3EE',
+        'light-on-surface': '#181816',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDEAE2',
+        'light-surface-container': '#E5E1D8',
+        'light-on-surface-variant': '#5E5C56',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#D6D2C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#1B5E20',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter Tight"', 'sans-serif'],
+        'label': ['"Inter Tight"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+        'metric': ['"Inter Tight"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'metric-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'input-focus': '220ms',
+        'surface-enter': '480ms',
+        'dropdown-enter': '200ms',
+        'counter-up': '750ms',
+        'chart-draw': '1000ms',
+        'row-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'input-focus': '0ms',
+        'surface-enter': '0ms',
+        'dropdown-enter': '0ms',
+        'counter-up': '100ms',
+        'chart-draw': '150ms',
+        'row-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'input-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'dropdown-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'counter-up': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'row-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes scanSweepX {
+      0% { transform: translateX(-100%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(400%); opacity: 0; }
+    }
+    .scan-progress-bar { animation: scanSweepX 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    @keyframes editorialReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-enter { animation: editorialReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .scan-progress-bar { animation: none; transform: translateX(0); opacity: 0.7; }
+      .reveal-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-token-highlight selection:text-light-on-surface">
+  <div class="min-h-screen flex flex-col">
+    <header class="w-full border-b border-light-primary/80 bg-light-surface">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-gutter-sm group">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-ribbon-red">
+            <path d="M4 5V19M20 5V19M4 12H10M14 12H20M4 5H7M17 5H20M4 19H7M17 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">Review Desk</span>
+        </a>
+        <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+          <span data-design-text-token="label-lg">Continue without an account →</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 max-w-[1440px] w-full mx-auto">
+      <!-- Left Creative Visual Area -->
+      <section aria-label="Brand visual" class="lg:col-span-7 relative flex flex-col justify-between p-page-margin border-b lg:border-b-0 lg:border-r border-light-outline-variant overflow-hidden min-h-[600px]">
+        <div class="relative z-10 flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tracking-widest uppercase">02 / CREATE</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">PRIVATE WORKSPACE SETUP</span>
+        </div>
+
+        <!-- Clean Typography Zone -->
+        <div class="relative z-10 pt-gutter-xl pb-gutter-md max-w-xl reveal-enter">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+            Make privacy
+            <span class="font-editorial text-editorial-lg italic font-medium block mt-gutter-xs">part of your process.</span>
+          </h1>
+          <p data-design-text-token="body-lg" class="mt-gutter-lg font-body text-body-lg text-light-on-surface-variant max-w-md text-pretty">
+            Save encrypted scans, revisit findings and manage your reviews from one workspace.
+          </p>
+        </div>
+
+        <!-- Dedicated Sculptural Ribbon Zone (loose wave -> organized parallel lines, never overlapping heading) -->
+        <div class="relative flex-1 min-h-[260px] w-full pointer-events-none" aria-hidden="true">
+          <canvas id="register-ribbon-canvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <div class="relative z-10 flex flex-wrap items-center gap-gutter-lg border-t border-light-outline-variant/70 pt-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">● ENCRYPTED SAVED SCANS</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">● PRIVATE REVIEW HISTORY</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">● AUTOMATIC DATA EXPIRATION</span>
+        </div>
+      </section>
+
+      <!-- Right Registration Area -->
+      <section aria-label="Create account form" class="lg:col-span-5 flex flex-col justify-center px-page-margin py-gutter-xl bg-light-surface">
+        <div class="w-full max-w-md mx-auto reveal-enter">
+          <div class="mb-gutter-lg">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent tracking-widest uppercase block mb-gutter-sm">CREATE ACCOUNT</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Create your workspace.</h2>
+            <p data-design-text-token="body-md" class="mt-gutter-xs text-body-md text-light-on-surface-variant">Start organizing your security reviews.</p>
+          </div>
+
+          <div id="register-accepted" class="p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-primary flex flex-col gap-gutter-md" hidden>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent">02 / ACCEPTED</span>
+              <span class="w-2 h-2 rounded-full bg-light-success" aria-hidden="true"></span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Account created.</h3>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+              Your private workspace is provisioned. Sign in with your email and passphrase to unlock your encrypted review desk.
+            </p>
+            <a href="../login-desktop-refined/LoginRefined.html" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-accent transition-colors">
+              <span data-design-text-token="label-lg">Continue to sign in ↗</span>
+            </a>
+          </div>
+
+          <form id="register-form" class="flex flex-col gap-gutter-md" novalidate>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+              <input id="reg-email" type="email" placeholder="maya.kapoor@reviewdesk.sec" autocomplete="email" inputmode="email" required class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/50 focus:outline-none focus:border-ribbon-red focus:ring-1 focus:ring-ribbon-red">
+              <span id="reg-email-error" role="alert" data-design-text-token="body-sm" class="text-body-sm text-light-error" hidden>Enter a valid email address.</span>
+            </label>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <input id="reg-password" type="password" placeholder="15–128 characters (passphrases welcome)" autocomplete="new-password" required class="w-full pl-gutter-md pr-11 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/50 focus:outline-none focus:border-ribbon-red focus:ring-1 focus:ring-ribbon-red">
+                <button id="toggle-reg-password" type="button" aria-label="Show password" class="absolute right-1.5 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="reg-password-error" role="alert" data-design-text-token="body-sm" class="text-body-sm text-light-error" hidden>Password must be between 15 and 128 characters.</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-confirm" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirm password</label>
+              <div class="relative flex items-center">
+                <input id="reg-confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password" required class="w-full pl-gutter-md pr-11 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/50 focus:outline-none focus:border-ribbon-red focus:ring-1 focus:ring-ribbon-red">
+                <button id="toggle-reg-confirm" type="button" aria-label="Show confirm password" class="absolute right-1.5 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="reg-confirm-error" role="alert" data-design-text-token="body-sm" class="text-body-sm text-light-error" hidden>Passwords do not match.</span>
+            </div>
+
+            <div class="py-gutter-sm border-y border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-3 gap-gutter-xs" aria-hidden="true">
+                <div id="seg-1" class="h-0.5 bg-light-outline-variant transition-colors duration-state-change"></div>
+                <div id="seg-2" class="h-0.5 bg-light-outline-variant transition-colors duration-state-change"></div>
+                <div id="seg-3" class="h-0.5 bg-light-outline-variant transition-colors duration-state-change"></div>
+              </div>
+              <ul class="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-xs">
+                <li id="req-min" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant flex items-center gap-gutter-xs"><span aria-hidden="true">○</span> Minimum 15 characters</li>
+                <li id="req-max" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant flex items-center gap-gutter-xs"><span aria-hidden="true">●</span> Maximum 128 characters</li>
+                <li id="req-space" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant flex items-center gap-gutter-xs"><span aria-hidden="true">●</span> Spaces are allowed</li>
+                <li id="req-match" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant flex items-center gap-gutter-xs"><span aria-hidden="true">○</span> Passwords must match</li>
+              </ul>
+            </div>
+
+            <div id="reg-scan-progress" class="flex flex-col gap-gutter-xs" hidden>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent">PROVISIONING ENCRYPTED VAULT</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">AES-256-GCM</span>
+              </div>
+              <div class="w-full h-0.5 bg-light-outline-variant overflow-hidden rounded-full">
+                <div class="w-1/4 h-full bg-ribbon-red scan-progress-bar"></div>
+              </div>
+            </div>
+
+            <button id="reg-submit-btn" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-accent transition-colors">
+              <span data-design-text-token="label-lg">Create account ↗</span>
+            </button>
+          </form>
+
+          <div class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+              Already have an account? <a href="../login-desktop-refined/LoginRefined.html" class="font-medium text-light-on-surface underline decoration-light-outline-variant underline-offset-4 hover:decoration-ribbon-red hover:text-light-accent">Sign in.</a>
+            </p>
+            <a href="#" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-gutter-xs w-fit">Continue without an account →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      function wireToggle(inputId, btnId) {
+        const inp = document.getElementById(inputId);
+        const btn = document.getElementById(btnId);
+        if (!inp || !btn) return;
+        btn.addEventListener('click', function () {
+          const isHidden = inp.type === 'password';
+          inp.type = isHidden ? 'text' : 'password';
+          btn.querySelector('span').textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      }
+      wireToggle('reg-password', 'toggle-reg-password');
+      wireToggle('reg-confirm', 'toggle-reg-confirm');
+
+      const pwInp = document.getElementById('reg-password');
+      const confInp = document.getElementById('reg-confirm');
+      const reqMin = document.getElementById('req-min');
+      const reqMax = document.getElementById('req-max');
+      const reqMatch = document.getElementById('req-match');
+      const seg1 = document.getElementById('seg-1');
+      const seg2 = document.getElementById('seg-2');
+      const seg3 = document.getElementById('seg-3');
+
+      function updateRequirements() {
+        const pw = pwInp.value, cf = confInp.value;
+        const minOk = pw.length >= 15, maxOk = pw.length <= 128, matchOk = pw.length > 0 && pw === cf;
+        reqMin.querySelector('span').textContent = minOk ? '●' : '○';
+        reqMin.classList.toggle('text-light-accent', minOk);
+        reqMax.querySelector('span').textContent = maxOk ? '●' : '○';
+        reqMatch.querySelector('span').textContent = matchOk ? '●' : '○';
+        reqMatch.classList.toggle('text-light-accent', matchOk);
+        seg1.className = 'h-0.5 transition-colors ' + (pw.length > 0 ? 'bg-ribbon-red' : 'bg-light-outline-variant');
+        seg2.className = 'h-0.5 transition-colors ' + (minOk && maxOk ? 'bg-ribbon-red' : 'bg-light-outline-variant');
+        seg3.className = 'h-0.5 transition-colors ' + (minOk && maxOk && matchOk ? 'bg-ribbon-red' : 'bg-light-outline-variant');
+      }
+      pwInp.addEventListener('input', updateRequirements);
+      confInp.addEventListener('input', updateRequirements);
+
+      const form = document.getElementById('register-form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('reg-email').value.trim());
+        const pwOk = pwInp.value.length >= 15 && pwInp.value.length <= 128;
+        const matchOk = pwInp.value === confInp.value && pwInp.value.length > 0;
+        document.getElementById('reg-email-error').hidden = emailOk;
+        document.getElementById('reg-password-error').hidden = pwOk;
+        document.getElementById('reg-confirm-error').hidden = matchOk;
+        if (!emailOk || !pwOk || !matchOk) return;
+        document.getElementById('reg-submit-btn').disabled = true;
+        document.getElementById('reg-scan-progress').hidden = false;
+        setTimeout(function () {
+          document.getElementById('reg-scan-progress').hidden = true;
+          form.hidden = true;
+          document.getElementById('register-accepted').hidden = false;
+        }, 900);
+      });
+
+      // 28-strand layered ribbon transitioning from organic wave to organized parallel flow
+      const canvas = document.getElementById('register-ribbon-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, phase = 0.2, scanX = 0.35;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width; height = rect.height;
+        canvas.width = width * dpr; canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const strands = 28;
+        const steps = 110;
+        const baseCy = height * 0.52;
+
+        for (let s = 0; s < strands; s++) {
+          const norm = (s / (strands - 1)) * 2 - 1;
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const x = t * (width + 40) - 20;
+            const orderFactor = 1 - Math.pow(t, 1.35);
+            const wave = Math.sin(t * Math.PI * 2.4 + phase) * 74 * orderFactor;
+            const twist = Math.cos(t * Math.PI * 1.9 + phase * 0.7) * orderFactor + (1 - orderFactor);
+            const y = baseCy + wave + norm * 62 * twist;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          const zDepth = Math.abs(norm);
+          ctx.strokeStyle = zDepth > 0.65 ? 'rgba(146, 5, 0, 0.44)' : 'rgba(239, 56, 36, 0.85)';
+          ctx.lineWidth = zDepth > 0.65 ? 0.9 : 1.2;
+          ctx.stroke();
+        }
+
+        const sx = scanX * width;
+        const grad = ctx.createLinearGradient(sx - 44, 0, sx + 2, 0);
+        grad.addColorStop(0, 'rgba(239, 56, 36, 0)');
+        grad.addColorStop(1, 'rgba(239, 56, 36, 0.14)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(sx - 44, 0, 46, height);
+
+        ctx.beginPath();
+        ctx.moveTo(sx, 0);
+        ctx.lineTo(sx, height);
+        ctx.strokeStyle = 'rgba(239, 56, 36, 0.8)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        if (!reducedMotion) {
+          phase += 0.006;
+          scanX += 0.002;
+          if (scanX > 1.08) scanX = -0.08;
+          requestAnimationFrame(draw);
+        }
+      }
+      window.addEventListener('resize', resize);
+      resize(); draw();
+    })();
+  </script>
+
+
+</body></html>
