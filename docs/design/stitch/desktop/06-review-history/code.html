@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review history — AI Security Review Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97c585bb57bf3305===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ribbon-red': '#EF3824',
+        'accent-crimson': '#920500',
+        'accent-soft': '#FCECE8',
+        'on-accent-soft': '#680300',
+        'token-highlight': '#FAD3C6',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#C82315',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F5F3EE',
+        'light-on-surface': '#181816',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDEAE2',
+        'light-surface-container': '#E5E1D8',
+        'light-on-surface-variant': '#5E5C56',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#D6D2C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#1B5E20',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter Tight"', 'sans-serif'],
+        'label': ['"Inter Tight"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+        'metric': ['"Inter Tight"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'metric-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'input-focus': '220ms',
+        'surface-enter': '480ms',
+        'dropdown-enter': '200ms',
+        'counter-up': '750ms',
+        'chart-draw': '1000ms',
+        'row-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'input-focus': '0ms',
+        'surface-enter': '0ms',
+        'dropdown-enter': '0ms',
+        'counter-up': '100ms',
+        'chart-draw': '150ms',
+        'row-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'input-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'dropdown-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'counter-up': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'row-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .history-row { position: relative; }
+    .history-row::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: #EF3824;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 220ms ease-out;
+      pointer-events: none;
+    }
+    .history-row:hover::after { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) {
+      .history-row::after { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-token-highlight selection:text-light-on-surface">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Horizontal Navigation -->
+    <header class="w-full border-b border-light-primary/80 bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1360px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../dashboard-desktop-refined/SecurityDashboardRefined.html" class="inline-flex items-center gap-gutter-sm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-ribbon-red">
+              <path d="M4 5V19M20 5V19M4 12H10M14 12H20M4 5H7M17 5H20M4 19H7M17 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">Review Desk</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="../dashboard-desktop-refined/SecurityDashboardRefined.html" class="py-5 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Overview</a>
+            <a href="../new-scan-desktop/NewSecurityScan.html" class="py-5 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">New scan</a>
+            <a href="#" aria-current="page" class="relative py-5 font-label text-label-lg text-light-on-surface">
+              <span>Review history</span>
+              <span class="absolute left-0 right-0 bottom-0 h-0.5 bg-ribbon-red" aria-hidden="true"></span>
+            </a>
+            <a href="../account-settings-desktop/AccountSettings.html" class="py-5 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Account</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../new-scan-desktop/NewSecurityScan.html" class="px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-accent transition-colors">+ New scan</a>
+          <span class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-mono-sm">MK</span>
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface">Maya Kapoor</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Editorial Heading -->
+      <section class="pb-gutter-lg border-b border-light-outline-variant flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">06 / ENCRYPTED ARCHIVE</span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface">
+            Review <span class="font-editorial text-editorial-lg italic font-medium">history.</span>
+          </h1>
+          <p data-design-text-token="body-lg" class="text-body-lg text-light-on-surface-variant">
+            Revisit your saved scans and continue your reviews.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1.5" role="group" aria-label="History view state">
+          <button type="button" data-hist-state="populated" class="hist-state-btn px-2.5 py-1 rounded font-mono text-mono-sm bg-light-primary text-light-on-primary">Populated</button>
+          <button type="button" data-hist-state="no-results" class="hist-state-btn px-2.5 py-1 rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">No results</button>
+          <button type="button" data-hist-state="empty" class="hist-state-btn px-2.5 py-1 rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">Empty history</button>
+        </div>
+      </section>
+
+      <!-- Search, Filters & Sorting Bar -->
+      <section aria-label="Filter and search scans" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-md">
+        <label class="lg:col-span-2 flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">SEARCH REFERENCE</span>
+          <input id="search-ref" type="search" placeholder="e.g. SCAN-024" class="w-full px-gutter-md py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-ribbon-red focus:ring-ribbon-red">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">REVIEW STATUS</span>
+          <select id="filter-review" class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-ribbon-red focus:ring-ribbon-red">
+            <option value="all">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Reviewed">Reviewed</option>
+            <option value="Complete">Complete</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">PROCESSING</span>
+          <select id="filter-proc" class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-ribbon-red focus:ring-ribbon-red">
+            <option value="all">All</option>
+            <option value="Completed">Completed</option>
+            <option value="Processing">Processing</option>
+            <option value="Failed">Failed</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">RETENTION / DATE</span>
+          <select id="filter-ret" class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-ribbon-red focus:ring-ribbon-red">
+            <option value="all">All dates &amp; retention</option>
+            <option value="expiring">Expiring soon (≤ 2d)</option>
+            <option value="today">Created today</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">SORT BY</span>
+          <select id="sort-by" class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-ribbon-red focus:ring-ribbon-red">
+            <option value="newest">Newest first</option>
+            <option value="expiring">Expiring soonest</option>
+            <option value="findings">Most findings</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- History Table -->
+      <section aria-label="Saved security scans">
+        <div id="table-container" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-primary rounded-lg">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low/50">
+                <th scope="col" class="py-3.5 px-5 font-mono text-mono-sm text-light-on-surface uppercase">Scan reference</th>
+                <th scope="col" class="py-3.5 px-5 font-mono text-mono-sm text-light-on-surface uppercase">Created</th>
+                <th scope="col" class="py-3.5 px-5 font-mono text-mono-sm text-light-on-surface uppercase">Findings</th>
+                <th scope="col" class="py-3.5 px-5 font-mono text-mono-sm text-light-on-surface uppercase">Processing</th>
+                <th scope="col" class="py-3.5 px-5 font-mono text-mono-sm text-light-on-surface uppercase">Review status</th>
+                <th scope="col" class="py-3.5 px-5 font-mono text-mono-sm text-light-on-surface uppercase">Expires</th>
+                <th scope="col" class="py-3.5 px-5 font-mono text-mono-sm text-light-on-surface uppercase text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody" class="divide-y divide-light-outline-variant">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- No Search Results State -->
+        <div id="no-results-state" hidden class="p-section bg-light-surface-container-lowest border border-light-outline-variant rounded-lg text-center flex flex-col items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">NO MATCHING SCANS</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">No saved reviews match your filters.</h2>
+          <p class="text-body-md text-light-on-surface-variant">Try clearing your search reference or adjusting the status filters.</p>
+          <button id="clear-filters-btn" type="button" class="mt-gutter-sm px-gutter-md py-2 rounded-md border border-light-primary font-label text-label-md text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors">Clear all filters</button>
+        </div>
+
+        <!-- Empty History State -->
+        <div id="empty-history-state" hidden class="p-section bg-light-surface-container-lowest border border-light-outline-variant rounded-lg text-center flex flex-col items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">ARCHIVE EMPTY</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">No saved security scans yet.</h2>
+          <p class="text-body-md text-light-on-surface-variant max-w-md">Run a scan in the workspace and choose to save it with AES-256-GCM encryption to revisit it here.</p>
+          <a href="../new-scan-desktop/NewSecurityScan.html" class="mt-gutter-sm px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-accent transition-colors">Start a new scan ↗</a>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination-bar" class="mt-gutter-lg flex items-center justify-between">
+          <span id="page-summary" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Showing 1–6 of 6 encrypted scans</span>
+          <div class="inline-flex items-center gap-gutter-sm">
+            <button type="button" disabled class="px-gutter-md py-1.5 rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant opacity-50">← Prev</button>
+            <span class="px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm">01</span>
+            <button type="button" class="px-gutter-md py-1.5 rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:border-light-primary">Next →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div id="delete-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title" hidden class="fixed inset-0 z-50 bg-light-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-md shadow-sm">
+      <span class="font-mono text-mono-sm text-light-accent">DELETE ENCRYPTED SCAN</span>
+      <h3 id="delete-dialog-title" class="font-headline text-headline-md text-light-on-surface">Permanently delete <span id="delete-ref-name" class="font-mono">SCAN-024</span>?</h3>
+      <p class="text-body-md text-light-on-surface-variant">This encrypted scan record and its findings will be permanently removed from your history. This action cannot be undone.</p>
+      <div class="mt-gutter-sm flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-delete-btn" type="button" class="px-gutter-md py-2 rounded-md border border-light-outline-variant font-label text-label-md text-light-on-surface">Cancel</button>
+        <button id="confirm-delete-btn" type="button" class="px-gutter-lg py-2 rounded-md bg-light-accent text-light-on-accent font-label text-label-md hover:bg-accent-crimson">Delete scan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let records = [
+        { ref: 'SCAN-024', date: 'Today, 02:41 PM', today: true, findings: 8, proc: 'Completed', review: 'Pending', expiresDays: 7, expiresLabel: 'Jan 02 (7d)' },
+        { ref: 'SCAN-023', date: 'Today, 11:18 AM', today: true, findings: 4, proc: 'Completed', review: 'Reviewed', expiresDays: 7, expiresLabel: 'Jan 02 (7d)' },
+        { ref: 'SCAN-022', date: 'Yesterday', today: false, findings: 12, proc: 'Completed', review: 'Pending', expiresDays: 2, expiresLabel: 'Dec 28 (2d)' },
+        { ref: 'SCAN-021', date: 'Yesterday', today: false, findings: 3, proc: 'Completed', review: 'Reviewed', expiresDays: 6, expiresLabel: 'Jan 01 (6d)' },
+        { ref: 'SCAN-020', date: 'Dec 24', today: false, findings: 0, proc: 'Completed', review: 'Complete', expiresDays: 1, expiresLabel: 'Dec 27 (1d)' },
+        { ref: 'SCAN-019', date: 'Dec 22', today: false, findings: 6, proc: 'Failed', review: 'Pending', expiresDays: 5, expiresLabel: 'Dec 31 (5d)' }
+      ];
+
+      const tbody = document.getElementById('history-tbody');
+      const tableCont = document.getElementById('table-container');
+      const noRes = document.getElementById('no-results-state');
+      const emptySt = document.getElementById('empty-history-state');
+      const pagBar = document.getElementById('pagination-bar');
+      const pageSum = document.getElementById('page-summary');
+
+      let pendingDeleteRef = null;
+      const delDialog = document.getElementById('delete-dialog');
+
+      function renderRows(list) {
+        tbody.innerHTML = '';
+        if (list.length === 0) {
+          tableCont.hidden = true;
+          noRes.hidden = false;
+          pagBar.hidden = true;
+          return;
+        }
+        tableCont.hidden = false;
+        noRes.hidden = true;
+        emptySt.hidden = true;
+        pagBar.hidden = false;
+        pageSum.textContent = 'Showing 1–' + list.length + ' of ' + list.length + ' encrypted scans';
+
+        list.forEach(r => {
+          const tr = document.createElement('tr');
+          tr.className = 'history-row group hover:bg-accent-soft/35 transition-colors';
+          const revClass = r.review === 'Pending' ? 'text-light-accent' : 'text-light-on-surface-variant';
+          const procClass = r.proc === 'Failed' ? 'text-light-error' : 'text-light-on-surface';
+          const expHtml = r.expiresDays <= 2
+            ? '<span class="font-mono text-mono-sm text-light-accent">' + r.expiresLabel + ' · EXPIRING SOON</span>'
+            : '<span class="font-mono text-mono-sm text-light-on-surface-variant">' + r.expiresLabel + '</span>';
+
+          tr.innerHTML =
+            '<td class="py-4 px-5 font-mono text-mono-md text-light-on-surface tabular-nums">' + r.ref + '</td>' +
+            '<td class="py-4 px-5 text-body-md text-light-on-surface-variant">' + r.date + '</td>' +
+            '<td class="py-4 px-5 font-mono text-mono-md text-light-on-surface tabular-nums">' + String(r.findings).padStart(2, '0') + '</td>' +
+            '<td class="py-4 px-5 font-mono text-mono-sm ' + procClass + '">● ' + r.proc + '</td>' +
+            '<td class="py-4 px-5 font-mono text-mono-sm ' + revClass + '">' + (r.review === 'Pending' ? '◐ ' : '● ') + r.review + '</td>' +
+            '<td class="py-4 px-5">' + expHtml + '</td>' +
+            '<td class="py-4 px-5 text-right whitespace-nowrap">' +
+              '<a href="../detailed-review-desktop/DetailedReview.html" class="font-label text-label-md text-light-on-surface hover:text-light-accent mr-gutter-md">Open ↗</a>' +
+              '<button type="button" data-del-ref="' + r.ref + '" class="del-row-btn font-label text-label-md text-light-on-surface-variant hover:text-light-error">Delete</button>' +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+
+        document.querySelectorAll('.del-row-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            pendingDeleteRef = btn.dataset.delRef;
+            document.getElementById('delete-ref-name').textContent = pendingDeleteRef;
+            delDialog.hidden = false;
+          });
+        });
+      }
+
+      function applyFilters() {
+        const q = document.getElementById('search-ref').value.trim().toLowerCase();
+        const rev = document.getElementById('filter-review').value;
+        const proc = document.getElementById('filter-proc').value;
+        const ret = document.getElementById('filter-ret').value;
+        const sort = document.getElementById('sort-by').value;
+
+        let filtered = records.filter(r => {
+          if (q && !r.ref.toLowerCase().includes(q)) return false;
+          if (rev !== 'all' && r.review !== rev) return false;
+          if (proc !== 'all' && r.proc !== proc) return false;
+          if (ret === 'expiring' && r.expiresDays > 2) return false;
+          if (ret === 'today' && !r.today) return false;
+          return true;
+        });
+
+        if (sort === 'expiring') filtered.sort((a, b) => a.expiresDays - b.expiresDays);
+        if (sort === 'findings') filtered.sort((a, b) => b.findings - a.findings);
+        renderRows(filtered);
+      }
+
+      ['search-ref', 'filter-review', 'filter-proc', 'filter-ret', 'sort-by'].forEach(id => {
+        document.getElementById(id).addEventListener('input', applyFilters);
+        document.getElementById(id).addEventListener('change', applyFilters);
+      });
+
+      document.getElementById('clear-filters-btn').addEventListener('click', () => {
+        document.getElementById('search-ref').value = '';
+        document.getElementById('filter-review').value = 'all';
+        document.getElementById('filter-proc').value = 'all';
+        document.getElementById('filter-ret').value = 'all';
+        applyFilters();
+      });
+
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => delDialog.hidden = true);
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        records = records.filter(r => r.ref !== pendingDeleteRef);
+        delDialog.hidden = true;
+        applyFilters();
+      });
+
+      document.querySelectorAll('.hist-state-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.hist-state-btn').forEach(b => {
+            const act = b === btn;
+            b.classList.toggle('bg-light-primary', act);
+            b.classList.toggle('text-light-on-primary', act);
+            b.classList.toggle('text-light-on-surface-variant', !act);
+          });
+          const st = btn.dataset.histState;
+          if (st === 'empty') {
+            tableCont.hidden = true; noRes.hidden = true; emptySt.hidden = false; pagBar.hidden = true;
+          } else if (st === 'no-results') {
+            tableCont.hidden = true; emptySt.hidden = true; noRes.hidden = false; pagBar.hidden = true;
+          } else {
+            emptySt.hidden = true; applyFilters();
+          }
+        });
+      });
+
+      applyFilters();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review / SCAN-024 — AI Security Review Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97c585bb57bf3305===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ribbon-red': '#EF3824',
+        'accent-crimson': '#920500',
+        'accent-soft': '#FCECE8',
+        'on-accent-soft': '#680300',
+        'token-highlight': '#FAD3C6',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#C82315',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F5F3EE',
+        'light-on-surface': '#181816',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDEAE2',
+        'light-surface-container': '#E5E1D8',
+        'light-on-surface-variant': '#5E5C56',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#D6D2C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#1B5E20',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter Tight"', 'sans-serif'],
+        'label': ['"Inter Tight"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+        'metric': ['"Inter Tight"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'metric-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'input-focus': '220ms',
+        'surface-enter': '480ms',
+        'dropdown-enter': '200ms',
+        'counter-up': '750ms',
+        'chart-draw': '1000ms',
+        'row-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'input-focus': '0ms',
+        'surface-enter': '0ms',
+        'dropdown-enter': '0ms',
+        'counter-up': '100ms',
+        'chart-draw': '150ms',
+        'row-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'input-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'dropdown-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'counter-up': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'row-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes scanSweepX {
+      0% { transform: translateX(-100%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(400%); opacity: 0; }
+    }
+    .scan-progress-bar { animation: scanSweepX 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .scan-progress-bar { animation: none; transform: translateX(0); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-token-highlight selection:text-light-on-surface">
+  <div class="min-h-screen flex flex-col">
+    <!-- Authenticated Top Navigation -->
+    <header class="w-full border-b border-light-primary/80 bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1360px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../dashboard-desktop-refined/SecurityDashboardRefined.html" class="inline-flex items-center gap-gutter-sm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-ribbon-red">
+              <path d="M4 5V19M20 5V19M4 12H10M14 12H20M4 5H7M17 5H20M4 19H7M17 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path>
+            </svg>
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight">Review Desk</span>
+          </a>
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="../dashboard-desktop-refined/SecurityDashboardRefined.html" class="py-5 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Overview</a>
+            <a href="../new-scan-desktop/NewSecurityScan.html" class="py-5 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">New scan</a>
+            <a href="../review-history-desktop/ReviewHistory.html" aria-current="page" class="relative py-5 font-label text-label-lg text-light-on-surface">
+              <span>Review history</span>
+              <span class="absolute left-0 right-0 bottom-0 h-0.5 bg-ribbon-red" aria-hidden="true"></span>
+            </a>
+            <a href="../account-settings-desktop/AccountSettings.html" class="py-5 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Account</a>
+          </nav>
+        </div>
+        <span class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest">
+          <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-mono-sm">MK</span>
+          <span class="hidden sm:inline font-label text-label-md text-light-on-surface">Maya Kapoor</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Top Breadcrumb + Metadata + Subtle Red Signal Strip -->
+      <section class="pb-gutter-md border-b border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <a href="../review-history-desktop/ReviewHistory.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+            <span>← Back to history</span>
+          </a>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Review state selector">
+            <button type="button" data-rev-state="completed" class="rev-state-btn px-2.5 py-1 rounded font-mono text-mono-sm bg-light-primary text-light-on-primary">Completed</button>
+            <button type="button" data-rev-state="loading" class="rev-state-btn px-2.5 py-1 rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">Loading</button>
+            <button type="button" data-rev-state="processing" class="rev-state-btn px-2.5 py-1 rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">Processing</button>
+            <button type="button" data-rev-state="failed" class="rev-state-btn px-2.5 py-1 rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">Failed</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">07 / SAVED SCAN REVIEW</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface">
+              Review / <span class="font-editorial text-editorial-lg italic font-medium">SCAN-024</span>
+            </h1>
+            <div class="mt-gutter-xs flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant">
+              <span>CREATED TODAY, 02:41 PM</span>
+              <span>·</span>
+              <span id="meta-proc-status" class="text-light-on-surface">● COMPLETED</span>
+              <span>·</span>
+              <span>EXPIRES IN 7 DAYS</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex items-center justify-between gap-gutter-md">
+            <div class="flex-1 h-20 relative overflow-hidden border border-light-outline-variant rounded-md bg-light-surface-container-lowest">
+              <canvas id="detail-signal-canvas" class="w-full h-full block"></canvas>
+            </div>
+            <button id="open-del-btn" type="button" class="px-gutter-md py-2 rounded-md border border-light-accent text-light-accent font-label text-label-md hover:bg-accent-soft transition-colors whitespace-nowrap">Delete review</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading / Processing / Failed State Banners -->
+      <div id="state-loading-box" hidden class="p-section bg-light-surface-container-lowest border border-light-outline-variant rounded-lg flex flex-col items-center justify-center gap-gutter-md">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">DECRYPTING SAVED SCAN…</span>
+        <div class="w-56 h-0.5 bg-light-outline-variant overflow-hidden rounded-full"><div class="w-1/4 h-full bg-ribbon-red scan-progress-bar"></div></div>
+      </div>
+
+      <div id="state-processing-box" hidden class="p-gutter-lg bg-light-surface-container-lowest border border-light-primary rounded-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-accent">PROCESSING SCAN RULES</span>
+          <span class="text-body-sm text-light-on-surface-variant">Analyzing response patterns. Findings will appear here automatically.</span>
+        </div>
+        <div class="w-40 h-0.5 bg-light-outline-variant overflow-hidden rounded-full"><div class="w-1/4 h-full bg-ribbon-red scan-progress-bar"></div></div>
+      </div>
+
+      <div id="state-failed-box" hidden class="p-gutter-lg bg-accent-soft/60 border border-light-error rounded-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="block font-label text-label-md text-light-error">Processing failed for SCAN-024</span>
+          <span class="block text-body-sm text-light-on-surface-variant">The encrypted payload could not be parsed. You can retry or delete this record.</span>
+        </div>
+        <button id="retry-detail-btn" type="button" class="px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md">Retry</button>
+      </div>
+
+      <!-- Split Workspace (Left: Original AI Response | Right: Findings by Category) -->
+      <section id="detail-split-workspace" aria-label="Detailed review workspace" class="grid grid-cols-1 lg:grid-cols-12 border border-light-primary rounded-lg bg-light-surface-container-lowest overflow-hidden">
+        <!-- LEFT PANEL -->
+        <div class="lg:col-span-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-light-outline-variant">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Original AI response</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">AES-256-GCM DECRYPTED</span>
+          </div>
+
+          <div class="flex-1 p-gutter-lg text-body-lg leading-relaxed text-light-on-surface space-y-4">
+            <p>Hi team,</p>
+            <p>The staging workspace is ready for review. Please send any feedback to <mark class="px-1.5 py-0.5 rounded bg-token-highlight text-light-on-surface border border-ribbon-red/40">maya@example.com <sup class="font-mono text-mono-sm text-on-accent-soft">1</sup></mark> before Friday.</p>
+            <p>For urgent issues, call <mark class="px-1.5 py-0.5 rounded bg-token-highlight text-light-on-surface border border-ribbon-red/40">+91 98765 43210 <sup class="font-mono text-mono-sm text-on-accent-soft">2</sup></mark> during office hours.</p>
+            <p>Use the following test credentials for the demo:<br>API key: <mark class="px-1.5 py-0.5 rounded bg-token-highlight text-light-on-surface border border-ribbon-red/40">demo_key_7X42sample <sup class="font-mono text-mono-sm text-on-accent-soft">3</sup></mark></p>
+            <p>Thanks,<br>Maya</p>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-mono text-mono-sm">
+              <span class="text-light-on-surface-variant">REVIEW COMPLETION</span>
+              <span id="progress-label" class="text-light-on-surface tabular-nums">1 of 3 reviewed (33%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-light-surface-container-low rounded-full overflow-hidden">
+              <div id="progress-fill" class="h-full bg-ribbon-red transition-all duration-200" style="width: 33%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: Findings Organized by Category -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <!-- Counts Strip -->
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant grid grid-cols-3 gap-gutter-md bg-light-surface-container-low/40">
+            <div>
+              <span class="block font-mono text-mono-sm text-light-on-surface-variant">CONFIRMED</span>
+              <span id="cnt-confirmed" class="font-metric text-headline-md text-light-on-surface tabular-nums">01</span>
+            </div>
+            <div>
+              <span class="block font-mono text-mono-sm text-light-on-surface-variant">DISMISSED</span>
+              <span id="cnt-dismissed" class="font-metric text-headline-md text-light-on-surface tabular-nums">00</span>
+            </div>
+            <div>
+              <span class="block font-mono text-mono-sm text-light-accent">PENDING</span>
+              <span id="cnt-pending" class="font-metric text-headline-md text-light-accent tabular-nums">02</span>
+            </div>
+          </div>
+
+          <!-- Categorized Findings -->
+          <div class="flex-1 divide-y divide-light-outline-variant">
+            <!-- Category 1: Email addresses -->
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm" data-cat="email" data-status="confirmed">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">EMAIL ADDRESSES · #1</span>
+                <label class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface cursor-pointer">
+                  <input type="checkbox" checked class="det-redact rounded border-light-outline text-ribbon-red focus:ring-ribbon-red">
+                  <span>Select for redaction</span>
+                </label>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface">maya@example.com</span>
+                <span class="det-badge font-mono text-mono-sm text-light-accent">CONFIRMED</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-1">
+                <button type="button" class="det-confirm px-3 py-1 rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md">Confirm</button>
+                <button type="button" class="det-dismiss px-3 py-1 rounded border border-light-outline-variant font-label text-label-md text-light-on-surface">Dismiss</button>
+                <button type="button" class="det-undo ml-auto font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">Undo</button>
+              </div>
+            </div>
+
+            <!-- Category 2: Phone numbers -->
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm bg-accent-soft/35" data-cat="phone" data-status="pending">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">PHONE NUMBERS · #2</span>
+                <label class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface cursor-pointer">
+                  <input type="checkbox" checked class="det-redact rounded border-light-outline text-ribbon-red focus:ring-ribbon-red">
+                  <span>Select for redaction</span>
+                </label>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface">+91 98765 43210</span>
+                <span class="det-badge font-mono text-mono-sm text-light-on-surface-variant">PENDING</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-1">
+                <button type="button" class="det-confirm px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:border-light-primary">Confirm</button>
+                <button type="button" class="det-dismiss px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:border-light-primary">Dismiss</button>
+                <button type="button" class="det-undo ml-auto font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface" hidden>Undo</button>
+              </div>
+            </div>
+
+            <!-- Category 3: Credentials -->
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm" data-cat="credential" data-status="pending">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">CREDENTIALS · #3</span>
+                <label class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface cursor-pointer">
+                  <input type="checkbox" checked class="det-redact rounded border-light-outline text-ribbon-red focus:ring-ribbon-red">
+                  <span>Select for redaction</span>
+                </label>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface">demo_key_7X42sample</span>
+                <span class="det-badge font-mono text-mono-sm text-light-on-surface-variant">PENDING</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-1">
+                <button type="button" class="det-confirm px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:border-light-primary">Confirm</button>
+                <button type="button" class="det-dismiss px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:border-light-primary">Dismiss</button>
+                <button type="button" class="det-undo ml-auto font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface" hidden>Undo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg border-t border-light-outline-variant flex items-center gap-gutter-md">
+            <button id="det-preview-btn" type="button" class="flex-1 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-accent transition-colors">Redacted preview</button>
+            <button id="det-txt-btn" type="button" class="px-gutter-lg py-3 rounded-md bg-light-accent text-light-on-accent font-label text-label-lg hover:bg-light-accent transition-colors">Download .txt</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Redacted Preview Modal -->
+  <div id="det-preview-modal" role="dialog" aria-modal="true" aria-labelledby="det-pm-title" hidden class="fixed inset-0 z-50 bg-light-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest border border-light-primary rounded-lg overflow-hidden shadow-sm">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+        <h3 id="det-pm-title" class="font-headline text-title-lg text-light-on-surface">Redacted preview · SCAN-024</h3>
+        <button id="det-pm-close" type="button" class="font-label text-label-md text-light-on-surface">Close</button>
+      </div>
+      <div class="p-gutter-lg text-body-md leading-relaxed text-light-on-surface space-y-4">
+        <p>Hi team,</p>
+        <p>The staging workspace is ready for review. Please send any feedback to <span class="bg-light-primary text-light-primary px-1">██████████████</span> before Friday.</p>
+        <p>For urgent issues, call <span class="bg-light-primary text-light-primary px-1">██████████████</span> during office hours.</p>
+        <p>Use the following test credentials for the demo:<br>API key: <span class="bg-light-primary text-light-primary px-1">██████████████████</span></p>
+        <p>Thanks,<br>Maya</p>
+      </div>
+      <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+        <span class="text-body-sm text-light-on-surface-variant">Dismissed passages stay visible.</span>
+        <button id="det-pm-txt" type="button" class="px-gutter-lg py-2 rounded-md bg-light-accent text-light-on-accent font-label text-label-md">Download .txt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div id="det-del-dialog" role="dialog" aria-modal="true" aria-labelledby="det-dd-title" hidden class="fixed inset-0 z-50 bg-light-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-md shadow-sm">
+      <span class="font-mono text-mono-sm text-light-accent">DELETE REVIEW</span>
+      <h3 id="det-dd-title" class="font-headline text-headline-md text-light-on-surface">Delete SCAN-024?</h3>
+      <p class="text-body-md text-light-on-surface-variant">This encrypted scan record will be permanently removed from your history.</p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="det-del-cancel" type="button" class="px-gutter-md py-2 rounded-md border border-light-outline-variant font-label text-label-md text-light-on-surface">Cancel</button>
+        <a href="../review-history-desktop/ReviewHistory.html" class="px-gutter-lg py-2 rounded-md bg-light-accent text-light-on-accent font-label text-label-md">Delete review</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function updateCounts() {
+        const items = document.querySelectorAll('[data-cat]');
+        let conf = 0, dism = 0, pend = 0;
+        items.forEach(el => {
+          const st = el.dataset.status;
+          if (st === 'confirmed') conf++;
+          else if (st === 'dismissed') dism++;
+          else pend++;
+        });
+        document.getElementById('cnt-confirmed').textContent = String(conf).padStart(2, '0');
+        document.getElementById('cnt-dismissed').textContent = String(dism).padStart(2, '0');
+        document.getElementById('cnt-pending').textContent = String(pend).padStart(2, '0');
+        const rev = conf + dism;
+        const pct = Math.round((rev / 3) * 100);
+        document.getElementById('progress-label').textContent = rev + ' of 3 reviewed (' + pct + '%)';
+        document.getElementById('progress-fill').style.width = pct + '%';
+      }
+
+      document.querySelectorAll('[data-cat]').forEach(el => {
+        const badge = el.querySelector('.det-badge');
+        const undo = el.querySelector('.det-undo');
+        const chk = el.querySelector('.det-redact');
+        el.querySelector('.det-confirm').addEventListener('click', () => {
+          el.dataset.status = 'confirmed';
+          badge.textContent = 'CONFIRMED'; badge.className = 'det-badge font-mono text-mono-sm text-light-accent';
+          chk.checked = true; undo.hidden = false; updateCounts();
+        });
+        el.querySelector('.det-dismiss').addEventListener('click', () => {
+          el.dataset.status = 'dismissed';
+          badge.textContent = 'DISMISSED'; badge.className = 'det-badge font-mono text-mono-sm text-light-on-surface-variant';
+          chk.checked = false; undo.hidden = false; updateCounts();
+        });
+        undo.addEventListener('click', () => {
+          el.dataset.status = 'pending';
+          badge.textContent = 'PENDING'; badge.className = 'det-badge font-mono text-mono-sm text-light-on-surface-variant';
+          undo.hidden = true; updateCounts();
+        });
+      });
+
+      // State Switcher
+      const ws = document.getElementById('detail-split-workspace');
+      const lBox = document.getElementById('state-loading-box');
+      const pBox = document.getElementById('state-processing-box');
+      const fBox = document.getElementById('state-failed-box');
+      const metaProc = document.getElementById('meta-proc-status');
+
+      document.querySelectorAll('.rev-state-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.rev-state-btn').forEach(b => {
+            const act = b === btn;
+            b.classList.toggle('bg-light-primary', act);
+            b.classList.toggle('text-light-on-primary', act);
+            b.classList.toggle('text-light-on-surface-variant', !act);
+          });
+          const st = btn.dataset.revState;
+          ws.hidden = st === 'loading' || st === 'failed';
+          lBox.hidden = st !== 'loading';
+          pBox.hidden = st !== 'processing';
+          fBox.hidden = st !== 'failed';
+          metaProc.textContent = st === 'processing' ? '◐ PROCESSING' : st === 'failed' ? '✕ FAILED' : '● COMPLETED';
+        });
+      });
+
+      const pm = document.getElementById('det-preview-modal');
+      document.getElementById('det-preview-btn').addEventListener('click', () => pm.hidden = false);
+      document.getElementById('det-txt-btn').addEventListener('click', () => pm.hidden = false);
+      document.getElementById('det-pm-close').addEventListener('click', () => pm.hidden = true);
+      document.getElementById('det-pm-txt').addEventListener('click', () => pm.hidden = true);
+
+      const dd = document.getElementById('det-del-dialog');
+      document.getElementById('open-del-btn').addEventListener('click', () => dd.hidden = false);
+      document.getElementById('det-del-cancel').addEventListener('click', () => dd.hidden = true);
+
+      // Subtle Signal Ribbon Visualization
+      const canvas = document.getElementById('detail-signal-canvas');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, phase = 0.2;
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = r.width; h = r.height;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const strands = 16, steps = 64, cy = h * 0.5, amp = h * 0.26;
+        for (let s = 0; s < strands; s++) {
+          const norm = (s / (strands - 1)) * 2 - 1;
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const x = t * w;
+            const y = cy + Math.sin(t * Math.PI * 2.4 + phase) * amp + norm * (h * 0.14) * Math.cos(t * Math.PI * 2 - phase);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = Math.abs(norm) > 0.6 ? 'rgba(146, 5, 0, 0.4)' : 'rgba(239, 56, 36, 0.8)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        if (!reducedMotion) { phase += 0.006; requestAnimationFrame(draw); }
+      }
+      window.addEventListener('resize', resize);
+      resize(); draw();
+    })();
+  </script>
+
+
+</body></html>
