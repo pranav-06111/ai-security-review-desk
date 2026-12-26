@@ -1,0 +1,575 @@
+{
+  "project": "projects/17375360561611434139",
+  "title": "AI Security Review Desk",
+  "updateTime": "2026-12-26T11:36:21.683809Z",
+  "designSystem": "assets/canvas_node_node_11323914798622671323",
+  "thumbnail": "projects/17375360561611434139/files/7996619889338813972",
+  "screens": [
+    {
+      "id": "node_3150150967206784146",
+      "name": "[Archive] 01. Login — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "classification": "archived",
+      "sourceAvailability": "excluded by archive label"
+    },
+    {
+      "id": "node_12276903159227998039",
+      "name": "[Archive] 02. Registration — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "classification": "archived",
+      "sourceAvailability": "excluded by archive label"
+    },
+    {
+      "id": "node_9287388009215414031",
+      "name": "[Archive] 03. Personal Security Dashboard — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1643,
+      "classification": "archived",
+      "sourceAvailability": "excluded by archive label"
+    },
+    {
+      "id": "node_12209897628330797162",
+      "name": "03b. Security Dashboard (Empty State) — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "classification": "approved alternate",
+      "file": "projects/17375360561611434139/files/node_12209897628330797162",
+      "htmlTitle": "Workspace ready — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/states/03b-dashboard-empty-desktop/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../login-desktop/Login.html"
+      ]
+    },
+    {
+      "id": "node_2292259401073359673",
+      "name": "[Archive] 01. Login — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 884,
+      "classification": "archived",
+      "sourceAvailability": "excluded by archive label"
+    },
+    {
+      "id": "node_15602357187840467832",
+      "name": "[Archive] 02. Registration — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 924,
+      "classification": "archived",
+      "sourceAvailability": "excluded by archive label"
+    },
+    {
+      "id": "node_15978413821388226522",
+      "name": "[Archive] 03. Personal Security Dashboard — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 1469,
+      "classification": "archived",
+      "sourceAvailability": "excluded by archive label"
+    },
+    {
+      "id": "node_11166116506350060119",
+      "name": "01. Login — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "classification": "approved refined",
+      "file": "projects/17375360561611434139/files/node_11166116506350060119",
+      "htmlTitle": "Sign in (Refined) — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/desktop/01-login/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../register-desktop-refined/RegistrationRefined.html"
+      ]
+    },
+    {
+      "id": "node_6087528833888104712",
+      "name": "02. Registration — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1025,
+      "classification": "approved refined",
+      "file": "projects/17375360561611434139/files/node_6087528833888104712",
+      "htmlTitle": "Create account (Refined) — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/desktop/02-registration/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../login-desktop-refined/LoginRefined.html"
+      ]
+    },
+    {
+      "id": "node_6858381986195903492",
+      "name": "03. Security Dashboard — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1687,
+      "classification": "approved refined",
+      "file": "projects/17375360561611434139/files/node_6858381986195903492",
+      "htmlTitle": "Security overview (Refined) — AI Security Review Desk",
+      "inlineSVG": 2,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/desktop/03-dashboard/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../account-settings-desktop/AccountSettings.html",
+        "../login-desktop-refined/LoginRefined.html"
+      ]
+    },
+    {
+      "id": "node_2488323805127005239",
+      "name": "04. Account Settings — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "classification": "approved",
+      "file": "projects/17375360561611434139/files/node_2488323805127005239",
+      "htmlTitle": "Account settings — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/desktop/04-account-settings/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../dashboard-desktop-refined/SecurityDashboardRefined.html",
+        "../login-desktop-refined/LoginRefined.html"
+      ]
+    },
+    {
+      "id": "node_16094556289150373609",
+      "name": "01. Login — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 884,
+      "classification": "approved refined",
+      "file": "projects/17375360561611434139/files/node_16094556289150373609",
+      "htmlTitle": "Sign in (Refined) — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/mobile/01-login/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../register-mobile-refined/RegistrationMobileRefined.html"
+      ]
+    },
+    {
+      "id": "node_9901551980199276241",
+      "name": "02. Registration — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 1076,
+      "classification": "approved refined",
+      "file": "projects/17375360561611434139/files/node_9901551980199276241",
+      "htmlTitle": "Create account (Refined) — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/mobile/02-registration/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../login-mobile-refined/LoginMobileRefined.html"
+      ]
+    },
+    {
+      "id": "node_5928824896178813034",
+      "name": "03. Security Dashboard — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 1426,
+      "classification": "approved refined",
+      "file": "projects/17375360561611434139/files/node_5928824896178813034",
+      "htmlTitle": "Security overview (Refined) — AI Security Review Desk",
+      "inlineSVG": 2,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/mobile/03-dashboard/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../account-settings-mobile/AccountSettingsMobile.html",
+        "../login-mobile-refined/LoginMobileRefined.html"
+      ]
+    },
+    {
+      "id": "node_123731552902679902",
+      "name": "04. Account Settings — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 973,
+      "classification": "approved",
+      "file": "projects/17375360561611434139/files/node_123731552902679902",
+      "htmlTitle": "Account settings — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/mobile/04-account-settings/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../dashboard-mobile-refined/SecurityDashboardMobileRefined.html",
+        "../login-mobile-refined/LoginMobileRefined.html"
+      ]
+    },
+    {
+      "id": "node_5988344815186486284",
+      "name": "05. New Security Scan — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1027,
+      "classification": "approved",
+      "file": "projects/17375360561611434139/files/node_5988344815186486284",
+      "htmlTitle": "New security scan — AI Security Review Desk",
+      "inlineSVG": 2,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/desktop/05-new-scan/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../dashboard-desktop-refined/SecurityDashboardRefined.html",
+        "../review-history-desktop/ReviewHistory.html",
+        "../account-settings-desktop/AccountSettings.html",
+        "../login-desktop-refined/LoginRefined.html",
+        "../detailed-review-desktop/DetailedReview.html"
+      ]
+    },
+    {
+      "id": "node_6057326548578527475",
+      "name": "06. Review History — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "classification": "approved",
+      "file": "projects/17375360561611434139/files/node_6057326548578527475",
+      "htmlTitle": "Review history — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/desktop/06-review-history/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../dashboard-desktop-refined/SecurityDashboardRefined.html",
+        "../new-scan-desktop/NewSecurityScan.html",
+        "../account-settings-desktop/AccountSettings.html",
+        "../detailed-review-desktop/DetailedReview.html"
+      ]
+    },
+    {
+      "id": "node_4494797423342914151",
+      "name": "07. Detailed Security Review — Desktop",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "classification": "approved",
+      "file": "projects/17375360561611434139/files/node_4494797423342914151",
+      "htmlTitle": "Review / SCAN-024 — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/desktop/07-detailed-review/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../dashboard-desktop-refined/SecurityDashboardRefined.html",
+        "../new-scan-desktop/NewSecurityScan.html",
+        "../review-history-desktop/ReviewHistory.html",
+        "../account-settings-desktop/AccountSettings.html"
+      ]
+    },
+    {
+      "id": "node_1241385405660092342",
+      "name": "05. New Security Scan — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 1357,
+      "classification": "approved",
+      "file": "projects/17375360561611434139/files/node_1241385405660092342",
+      "htmlTitle": "New security scan — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/mobile/05-new-scan/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../dashboard-mobile-refined/SecurityDashboardMobileRefined.html",
+        "../review-history-mobile/ReviewHistoryMobile.html",
+        "../account-settings-mobile/AccountSettingsMobile.html"
+      ]
+    },
+    {
+      "id": "node_9222711406307955000",
+      "name": "06. Review History — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 884,
+      "classification": "approved",
+      "file": "projects/17375360561611434139/files/node_9222711406307955000",
+      "htmlTitle": "Review history — AI Security Review Desk",
+      "inlineSVG": 1,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/mobile/06-review-history/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../dashboard-mobile-refined/SecurityDashboardMobileRefined.html",
+        "../new-scan-mobile/NewSecurityScanMobile.html",
+        "../account-settings-mobile/AccountSettingsMobile.html",
+        "../detailed-review-mobile/DetailedReviewMobile.html"
+      ]
+    },
+    {
+      "id": "node_5942433664127032434",
+      "name": "07. Detailed Security Review — Mobile",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 1077,
+      "classification": "approved",
+      "file": "projects/17375360561611434139/files/node_5942433664127032434",
+      "htmlTitle": "Review / SCAN-024 — AI Security Review Desk",
+      "inlineSVG": 0,
+      "screenshot": "unavailable, empty MCP field",
+      "path": "stitch/mobile/07-detailed-review/code.html",
+      "sourceAvailability": "HTML retrieved",
+      "references": [
+        "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+        "97c585bb57bf3305===../../tailwind.config.js",
+        "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block",
+        "../review-history-mobile/ReviewHistoryMobile.html"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "stitch/design-system/manifest.json",
+      "type": "design system manifest",
+      "source": "assets/canvas_node_node_11323914798622671323",
+      "bytes": 32638,
+      "sha256": "432c2016762bad5c9c4af9161eedaa0fc0c1aa9b15cbb02e4765412ee46b6ec9",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/design-system/DESIGN.md",
+      "type": "design markdown",
+      "source": "assets/canvas_node_node_11323914798622671323",
+      "bytes": 9540,
+      "sha256": "330c592f3cf1aac47617e5ca273419959ce6bc6c908940ea5ffdee5a30be7d18",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/assets/project-thumbnail.png",
+      "type": "project thumbnail PNG",
+      "source": "projects/17375360561611434139/files/7996619889338813972",
+      "width": 780,
+      "height": 1386,
+      "bytes": 216161,
+      "sha256": "d6b826e7e051f84ed3686d6963461ed22906770564d98ebd34fd988490fdfe50",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/states/03b-dashboard-empty-desktop/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_12209897628330797162",
+      "bytes": 20609,
+      "sha256": "ed0444fda91a82c7cc4cf54b4896c6190eda7b73a3651fb129db4626809947bc",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/desktop/01-login/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_11166116506350060119",
+      "bytes": 23408,
+      "sha256": "73dbe283b8bd0304716c10af075fd8106ba36ebc6cc8110f3cf814c448bb1bb4",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/desktop/02-registration/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_6087528833888104712",
+      "bytes": 24622,
+      "sha256": "054119747e49987e7ee59d96299eae62fb8e6dde22fc475788059ef640939dd6",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/desktop/03-dashboard/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_6858381986195903492",
+      "bytes": 45937,
+      "sha256": "c8ae0fabb5eb8fb8b7e3909b3191ebac3972e176b208af4ee9d1ebb0f45419ce",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/desktop/04-account-settings/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_2488323805127005239",
+      "bytes": 17952,
+      "sha256": "06c5862a1ebb76965c44831ed11e31daaf44e3b135280889f99fed60e0b2600e",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/mobile/01-login/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_16094556289150373609",
+      "bytes": 18194,
+      "sha256": "fef8e28da462fb6c1f386a2370f102c8b1510ed3c952f813f45597883812dde1",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/mobile/02-registration/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_9901551980199276241",
+      "bytes": 19661,
+      "sha256": "b616a9096d7eb371f64c32611c582474a8a4238c53aa84a9a559751147fb820c",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/mobile/03-dashboard/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_5928824896178813034",
+      "bytes": 25374,
+      "sha256": "97cf4b801626a3b1d601836b8dfd892bbfadfd500c3e77a2f3a44217a9d47579",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/mobile/04-account-settings/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_123731552902679902",
+      "bytes": 15904,
+      "sha256": "6e9990517bcd25acf3d0749421dfb33608061e64f7b809f16bf3df54e7329a39",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/desktop/05-new-scan/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_5988344815186486284",
+      "bytes": 38214,
+      "sha256": "44f913fa0c6f1a2d8ef0c00d5af8a0e8d666788dedd3798c43390bb9ced9d9f4",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/desktop/06-review-history/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_6057326548578527475",
+      "bytes": 26403,
+      "sha256": "535a34b918a66c1fca21af9a77fa495456de0caddf0ca7805e6ebcf30a881947",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/desktop/07-detailed-review/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_4494797423342914151",
+      "bytes": 31754,
+      "sha256": "3f327315a6fa3a76d525dcd10828557deb73d8b7a22545be7b27fb8628a42760",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/mobile/05-new-scan/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_1241385405660092342",
+      "bytes": 23357,
+      "sha256": "4694e6a6c5ee8ac96dbdc97130c10abed2711d01b80ee713ccc427f527789bcb",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/mobile/06-review-history/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_9222711406307955000",
+      "bytes": 16521,
+      "sha256": "c6adf2cd638e8aa9f59060a851953bfd9d3ff4f07182a475c447a8eb0cb8302e",
+      "retrieval": "verified locally"
+    },
+    {
+      "path": "stitch/mobile/07-detailed-review/code.html",
+      "type": "HTML with inline styles and scripts",
+      "source": "projects/17375360561611434139/files/node_5942433664127032434",
+      "bytes": 17081,
+      "sha256": "6305fc8e9cce83accd3981050954e5b3c1d5d116fc361850e1b21d2b3de30d8b",
+      "retrieval": "verified locally"
+    }
+  ]
+}
