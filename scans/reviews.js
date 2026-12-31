@@ -11,7 +11,9 @@ const owned = `FROM review_desk.scan_submissions s
   WHERE s.user_id=$1 AND s.expires_at > statement_timestamp()`;
 
 async function list(pool, user, limit, offset) {
-  const result = await pool.query(`SELECT ${metadata} ${owned}
+  const result = await pool.query(`SELECT ${metadata},
+    (SELECT COUNT(*)::int FROM review_desk.findings f WHERE f.submission_id = s.id) AS "findingCount"
+    ${owned}
     ORDER BY s.created_at DESC, s.id DESC LIMIT $2 OFFSET $3`, [user, limit, offset]);
   return { scans: result.rows };
 }
@@ -56,6 +58,7 @@ async function summary(pool, user) {
   const [scanCounts, findingCounts, activity] = await Promise.all([
     pool.query(`SELECT
       COUNT(*)::int AS "totalScans",
+      COUNT(*) FILTER (WHERE s.created_at >= statement_timestamp() - interval '7 days')::int AS "recentWeekScans",
       COUNT(*) FILTER (WHERE j.status = 'succeeded' AND EXISTS (
         SELECT 1 FROM review_desk.findings f WHERE f.submission_id = s.id AND f.decision IS NULL
       ))::int AS "pendingReviews",
@@ -67,7 +70,10 @@ async function summary(pool, user) {
       COUNT(*)::int AS "totalFindings",
       COUNT(*) FILTER (WHERE f.rule_code = 'email')::int AS "email",
       COUNT(*) FILTER (WHERE f.rule_code = 'phone_in')::int AS "phone_in",
-      COUNT(*) FILTER (WHERE f.rule_code = 'credential')::int AS "credential"
+      COUNT(*) FILTER (WHERE f.rule_code = 'credential')::int AS "credential",
+      COUNT(*) FILTER (WHERE f.decision IS NULL)::int AS "pending",
+      COUNT(*) FILTER (WHERE f.decision = 'confirmed')::int AS "confirmed",
+      COUNT(*) FILTER (WHERE f.decision = 'dismissed')::int AS "dismissed"
       FROM review_desk.findings f
       JOIN review_desk.scan_submissions s ON s.id = f.submission_id
       WHERE s.user_id = $1 AND s.expires_at > statement_timestamp()`, [user]),
@@ -94,6 +100,7 @@ async function summary(pool, user) {
   const findingsRow = findingCounts.rows[0];
   return {
     totalScans: scansRow.totalScans,
+    recentWeekScans: scansRow.recentWeekScans,
     pendingReviews: scansRow.pendingReviews,
     completedReviews: scansRow.completedReviews,
     totalFindings: findingsRow.totalFindings,
@@ -101,6 +108,11 @@ async function summary(pool, user) {
       email: findingsRow.email,
       phone_in: findingsRow.phone_in,
       credential: findingsRow.credential
+    },
+    decisions: {
+      pending: findingsRow.pending,
+      confirmed: findingsRow.confirmed,
+      dismissed: findingsRow.dismissed
     },
     dailyActivity: activity.rows
   };
