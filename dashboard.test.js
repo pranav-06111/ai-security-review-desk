@@ -9,11 +9,17 @@ const {
   formatScanRef,
   formatRelativeDate,
   formatExpiresIn,
+  formatMetricSummary,
   computeCategoryBreakdown,
+  computeClassificationSummary,
   computeChartSeries,
+  buildSmoothPath,
+  buildAreaPath,
   formatProcessingStatus,
-  formatReviewStatus
-} = require('./dashboard.js');
+  formatReviewStatus,
+  buildReviewRowModel,
+  filterReviews
+} = require('./dashboard-analytics.js');
 
 let server, base;
 before(async () => {
@@ -43,14 +49,34 @@ test('dashboard formatting helpers derive initials, scan refs, dates, and expira
 
 test('dashboard category breakdown and chart series compute 7d and 30d scales accurately', () => {
   assert.deepEqual(computeCategoryBreakdown({ email: 4, phone_in: 2, credential: 2 }, 8), {
-    email: { count: 4, pct: 50 },
-    phone_in: { count: 2, pct: 25 },
-    credential: { count: 2, pct: 25 }
+    email: { count: 4, pct: 50, label: 'Email addresses' },
+    phone_in: { count: 2, pct: 25, label: 'Indian mobile numbers' },
+    credential: { count: 2, pct: 25, label: 'Labeled credentials' }
   });
   assert.deepEqual(computeCategoryBreakdown({ email: 0, phone_in: 0, credential: 0 }, 0), {
-    email: { count: 0, pct: 0 },
-    phone_in: { count: 0, pct: 0 },
-    credential: { count: 0, pct: 0 }
+    email: { count: 0, pct: 0, label: 'Email addresses' },
+    phone_in: { count: 0, pct: 0, label: 'Indian mobile numbers' },
+    credential: { count: 0, pct: 0, label: 'Labeled credentials' }
+  });
+
+  assert.deepEqual(formatMetricSummary({ totalScans: 0, recentWeekScans: 0, totalFindings: 0, pendingReviews: 0, completedReviews: 0 }), {
+    totalScans: 0,
+    recentWeekScans: 0,
+    recentWeekLabel: 'NO NEW THIS WEEK',
+    totalFindings: 0,
+    pendingReviews: 0,
+    pendingLabel: '00',
+    pendingNote: '● ALL CLEAR',
+    pendingTone: 'text-light-success',
+    completedReviews: 0,
+    resolvedRateLabel: '0% RESOLVED'
+  });
+
+  assert.deepEqual(computeClassificationSummary({ pending: 3, confirmed: 4, dismissed: 1 }, 8), {
+    pending: 3,
+    confirmed: 4,
+    dismissed: 1,
+    total: 8
   });
 
   const days30 = Array.from({ length: 30 }, (_, i) => ({
@@ -59,10 +85,17 @@ test('dashboard category breakdown and chart series compute 7d and 30d scales ac
   }));
   const series7 = computeChartSeries(days30, 7);
   assert.equal(series7.points.length, 7);
+  assert.equal(series7.hasActivity, true);
   assert.equal(series7.yMax, 12);
   assert.equal(series7.points[0].x, 48);
   assert.equal(series7.points[6].x, 684);
   assert.equal(series7.points[6].val, 9);
+  const smooth = buildSmoothPath(series7.points);
+  assert.match(smooth, /^M 48 /);
+  assert.match(buildAreaPath(smooth, series7.points, 155), /155 Z$/);
+
+  const zeroSeries = computeChartSeries(days30.map(d => ({ ...d, count: 0 })), 7);
+  assert.equal(zeroSeries.hasActivity, false);
 
   const series30 = computeChartSeries(days30, 30);
   assert.equal(series30.points.length, 30);
@@ -78,6 +111,19 @@ test('dashboard status formatters handle all processing and review states', () =
   assert.equal(formatReviewStatus('pending').text, '◐ Pending');
   assert.equal(formatReviewStatus('complete').text, '✓ Complete');
   assert.equal(formatReviewStatus('unavailable').text, '— Unavailable');
+
+  const now = Date.UTC(2026, 11, 31, 12, 0, 0);
+  const scans = [
+    { id: '11111111-1111-4111-8111-111111111111', createdAt: '2026-12-31T10:00:00Z', expiresAt: '2027-01-07T10:00:00Z', status: 'succeeded', reviewStatus: 'pending', findingCount: 4 },
+    { id: '22222222-2222-4222-8222-222222222222', createdAt: '2026-12-30T10:00:00Z', expiresAt: '2027-01-06T10:00:00Z', status: 'succeeded', reviewStatus: 'complete', findingCount: 0 }
+  ];
+  const row = buildReviewRowModel(scans[0], now);
+  assert.equal(row.ref, 'SCAN-111111');
+  assert.equal(row.findingCountLabel, '04');
+  assert.equal(row.dateLabel, 'Today');
+  assert.equal(filterReviews(scans, 'all').length, 2);
+  assert.equal(filterReviews(scans, 'pending').length, 1);
+  assert.equal(filterReviews(scans, 'complete').length, 1);
 });
 
 test('serves responsive dashboard HTML and script without unsafe storage or innerHTML', async () => {
@@ -99,12 +145,19 @@ test('serves responsive dashboard HTML and script without unsafe storage or inne
     'hero-3d-sculpture',
     'empty-ribbon-canvas',
     'activity-chart',
+    'chart-empty-note',
+    'dec-pending-count',
+    'dec-confirmed-count',
+    'dec-dismissed-count',
+    'recent-reviews-empty',
     'recent-reviews-tbody',
-    'recent-reviews-mobile'
+    'recent-reviews-mobile',
+    'review-detail-dialog'
   ]) {
     assert.match(html, new RegExp('id="' + id + '"'), 'missing element #' + id);
   }
 
+  assert.equal((await fetch(base + '/dashboard-analytics.js')).status, 200);
   const dashJs = fs.readFileSync(path.join(__dirname, 'dashboard.js'), 'utf8');
   assert.doesNotMatch(dashJs, /localStorage|sessionStorage|innerHTML/);
   assert.match(dashJs, /credentials:\s*'same-origin'/);

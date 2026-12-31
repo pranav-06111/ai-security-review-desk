@@ -444,6 +444,9 @@ globalThis.tailwind.config = {
                 <g id="chart-points"></g>
                 <g id="chart-x-labels"></g>
               </svg>
+              <div id="chart-empty-note" hidden class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <span class="px-gutter-md py-gutter-xs rounded bg-light-surface border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">NO SCANS IN SELECTED RANGE</span>
+              </div>
               <div id="chart-tooltip" hidden class="pointer-events-none absolute top-2 right-2 px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-mono text-mono-sm"></div>
             </div>
           </div>
@@ -479,30 +482,59 @@ globalThis.tailwind.config = {
                 <span id="cat-cred-pct" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">0% of findings</span>
               </div>
             </div>
-            <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RULE ENGINE v1</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">CLIENT + VAULT</span>
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">DECISION STATUS</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">RULE ENGINE v1</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs text-center">
+                <div class="p-gutter-xs rounded bg-light-surface border border-light-outline-variant">
+                  <span id="dec-pending-count" class="block font-mono text-mono-md text-light-accent tabular-nums">0</span>
+                  <span class="block font-mono text-mono-sm text-light-on-surface-variant">Pending</span>
+                </div>
+                <div class="p-gutter-xs rounded bg-light-surface border border-light-outline-variant">
+                  <span id="dec-confirmed-count" class="block font-mono text-mono-md text-light-on-surface tabular-nums">0</span>
+                  <span class="block font-mono text-mono-sm text-light-on-surface-variant">Confirmed</span>
+                </div>
+                <div class="p-gutter-xs rounded bg-light-surface border border-light-outline-variant">
+                  <span id="dec-dismissed-count" class="block font-mono text-mono-md text-light-on-surface-variant tabular-nums">0</span>
+                  <span class="block font-mono text-mono-sm text-light-on-surface-variant">Dismissed</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         <!-- E. Recent Security Reviews -->
         <section id="recent-reviews" aria-label="Recent security reviews" class="flex flex-col gap-gutter-md">
-          <div class="flex items-baseline justify-between">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Recent reviews</h2>
-            <span id="recent-reviews-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">LATEST 10</span>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-baseline gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Recent reviews</h2>
+              <span id="recent-reviews-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">LATEST 10</span>
+            </div>
+            <div class="inline-flex rounded-md border border-light-outline-variant p-0.5 bg-light-surface" role="group" aria-label="Review status filter">
+              <button type="button" data-review-filter="all" aria-pressed="true" class="review-filter-btn px-gutter-md py-gutter-xs rounded-sm font-mono text-mono-sm bg-light-primary text-light-on-primary transition-colors">All</button>
+              <button type="button" data-review-filter="pending" aria-pressed="false" class="review-filter-btn px-gutter-md py-gutter-xs rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">Pending</button>
+              <button type="button" data-review-filter="complete" aria-pressed="false" class="review-filter-btn px-gutter-md py-gutter-xs rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">Complete</button>
+            </div>
+          </div>
+
+          <div id="recent-reviews-empty" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg text-center">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">No reviews match the selected filter.</span>
           </div>
 
           <!-- Desktop Table -->
-          <div class="hidden md:block w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg">
+          <div id="recent-reviews-table-wrap" class="hidden md:block w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-light-outline-variant bg-light-surface-container-low/50">
                   <th scope="col" class="py-3 px-5 font-mono text-mono-sm text-light-on-surface uppercase"><span data-design-text-token="mono-sm">Scan reference</span></th>
                   <th scope="col" class="py-3 px-5 font-mono text-mono-sm text-light-on-surface uppercase"><span data-design-text-token="mono-sm">Date</span></th>
+                  <th scope="col" class="py-3 px-5 font-mono text-mono-sm text-light-on-surface uppercase"><span data-design-text-token="mono-sm">Findings</span></th>
                   <th scope="col" class="py-3 px-5 font-mono text-mono-sm text-light-on-surface uppercase"><span data-design-text-token="mono-sm">Processing status</span></th>
                   <th scope="col" class="py-3 px-5 font-mono text-mono-sm text-light-on-surface uppercase"><span data-design-text-token="mono-sm">Review status</span></th>
                   <th scope="col" class="py-3 px-5 font-mono text-mono-sm text-light-on-surface uppercase"><span data-design-text-token="mono-sm">Expires in</span></th>
+                  <th scope="col" class="py-3 px-5 font-mono text-mono-sm text-light-on-surface uppercase text-right"><span data-design-text-token="mono-sm">Action</span></th>
                 </tr>
               </thead>
               <tbody id="recent-reviews-tbody" class="divide-y divide-light-outline-variant"></tbody>
@@ -541,6 +573,24 @@ globalThis.tailwind.config = {
       </section>
     </main>
   </div>
+  <dialog id="review-detail-dialog" aria-labelledby="review-detail-title" class="w-[min(640px,94vw)] rounded-lg border border-light-primary bg-light-surface-container-lowest p-0 text-light-on-surface backdrop:bg-light-primary/60">
+    <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+      <div>
+        <span id="review-detail-ref" class="block font-mono text-mono-sm text-light-accent">SCAN-000000</span>
+        <h2 id="review-detail-title" class="font-headline text-title-lg text-light-on-surface">Scan findings metadata</h2>
+      </div>
+      <button id="review-detail-close" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant font-label text-label-md hover:border-light-primary">Close</button>
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md max-h-[65vh] overflow-y-auto">
+      <div id="review-detail-meta" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md p-gutter-md rounded bg-light-surface border border-light-outline-variant"></div>
+      <div id="review-detail-findings" class="flex flex-col gap-gutter-sm"></div>
+    </div>
+    <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+      <span class="font-mono text-mono-sm text-light-on-surface-variant">Metadata only · Encrypted text stays in vault</span>
+      <a href="/" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-accent">New local scan →</a>
+    </div>
+  </dialog>
   <script src="/auth.js"></script>
+  <script src="/dashboard-analytics.js"></script>
   <script src="/dashboard.js"></script>
 </body></html>

@@ -348,11 +348,18 @@ test('dashboard summary aggregates owned unexpired scans and findings without de
   const ownerSummary = await request(owner, '/summary');
   assert.equal(ownerSummary.status, 200);
   assert.equal(ownerSummary.body.totalScans, 2);
+  assert.equal(ownerSummary.body.recentWeekScans, 2);
   assert.equal(ownerSummary.body.pendingReviews, 1);
   assert.equal(ownerSummary.body.completedReviews, 1);
   assert.equal(ownerSummary.body.totalFindings, 8);
   assert.deepEqual(ownerSummary.body.categories, { email: 4, phone_in: 2, credential: 2 });
+  assert.deepEqual(ownerSummary.body.decisions, { pending: 4, confirmed: 4, dismissed: 0 });
   assert.equal(ownerSummary.body.dailyActivity.at(-1).count, 2);
+
+  const ownerList = await request(owner, '?limit=10&offset=0');
+  assert.equal(ownerList.status, 200);
+  assert.equal(ownerList.body.scans.length, 2);
+  assert.equal(ownerList.body.scans[0].findingCount, 4);
 
   const otherSummary = await request(other, '/summary');
   assert.equal(otherSummary.status, 200);
