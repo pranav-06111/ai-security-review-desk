@@ -106,6 +106,10 @@
     return authRequest('logout', {});
   }
 
+  async function logoutAllSessions() {
+    return authRequest('logout-all', {});
+  }
+
   function wirePasswordToggle(input, button, showLabel, hideLabel) {
     if (!input || !button) return;
     const icon = button.querySelector('span');
@@ -262,7 +266,7 @@
     });
 
     fetchCurrentUser().then(function (user) {
-      if (user) window.location.replace('/');
+      if (user) window.location.replace('/dashboard');
     });
 
     function clearApiError() {
@@ -326,7 +330,7 @@
           successBanner.hidden = false;
           if (submitLabel) submitLabel.textContent = 'Signed in ✓';
           window.setTimeout(function () {
-            window.location.assign('/');
+            window.location.assign('/dashboard');
           }, 550);
           return;
         }
@@ -389,7 +393,7 @@
     });
 
     fetchCurrentUser().then(function (user) {
-      if (user) window.location.replace('/');
+      if (user) window.location.replace('/dashboard');
     });
 
     function clearApiError() {
@@ -512,7 +516,8 @@
     mapAuthError: mapAuthError,
     authRequest: authRequest,
     fetchCurrentUser: fetchCurrentUser,
-    logoutCurrentSession: logoutCurrentSession
+    logoutCurrentSession: logoutCurrentSession,
+    logoutAllSessions: logoutAllSessions
   };
 
   if (typeof module !== 'undefined' && module.exports) {
