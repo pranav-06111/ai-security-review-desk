@@ -1,93 +1,7 @@
 (function (root) {
   'use strict';
 
-  function initialsFromEmail(email) {
-    if (typeof email !== 'string' || !email.trim()) return 'RD';
-    const local = email.trim().split('@')[0] || '';
-    const parts = local.split(/[._+-]+/).filter(Boolean);
-    if (parts.length >= 2) {
-      return (parts[0][0] + parts[1][0]).toUpperCase();
-    }
-    const clean = local.replace(/[^a-zA-Z0-9]/g, '');
-    return (clean.slice(0, 2) || 'RD').toUpperCase();
-  }
-
-  function formatScanRef(id) {
-    if (typeof id !== 'string' || id.length < 6) return 'SCAN-000000';
-    return 'SCAN-' + id.replace(/-/g, '').slice(0, 6).toUpperCase();
-  }
-
-  function formatRelativeDate(iso, nowMs) {
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return '—';
-    const now = new Date(typeof nowMs === 'number' ? nowMs : Date.now());
-    const startOfToday = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-    const startOfTarget = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
-    const diffDays = Math.round((startOfToday - startOfTarget) / 86400000);
-    if (diffDays === 0) return 'Today';
-    if (diffDays === 1) return 'Yesterday';
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-  }
-
-  function formatExpiresIn(expiresAtIso, nowMs) {
-    const exp = new Date(expiresAtIso).getTime();
-    if (Number.isNaN(exp)) return '—';
-    const diffMs = exp - (typeof nowMs === 'number' ? nowMs : Date.now());
-    if (diffMs <= 0) return 'Expired';
-    const days = Math.ceil(diffMs / 86400000);
-    if (days <= 1) return '1 day';
-    return days + ' days';
-  }
-
-  function computeCategoryBreakdown(categories, totalFindings) {
-    const safeTotal = Number(totalFindings) > 0 ? Number(totalFindings) : 0;
-    const keys = ['email', 'phone_in', 'credential'];
-    const result = {};
-    keys.forEach(function (k) {
-      const count = categories && Number.isFinite(Number(categories[k])) ? Number(categories[k]) : 0;
-      const pct = safeTotal > 0 ? Math.round((count / safeTotal) * 100) : 0;
-      result[k] = { count: count, pct: pct };
-    });
-    return result;
-  }
-
-  function computeChartSeries(dailyActivity, days) {
-    const list = Array.isArray(dailyActivity) ? dailyActivity.slice(-days) : [];
-    const maxRaw = list.reduce(function (m, d) { return Math.max(m, Number(d.count) || 0); }, 0);
-    const yMax = Math.max(4, Math.ceil(maxRaw / 4) * 4);
-    const leftX = 48;
-    const rightX = 684;
-    const topY = 20;
-    const bottomY = 155;
-    const spanY = bottomY - topY;
-    const count = list.length;
-
-    const points = list.map(function (entry, idx) {
-      const x = count <= 1 ? leftX : leftX + (idx / (count - 1)) * (rightX - leftX);
-      const val = Number(entry.count) || 0;
-      const y = bottomY - (val / yMax) * spanY;
-      const parsed = new Date(entry.date + 'T00:00:00Z');
-      const label = Number.isNaN(parsed.getTime())
-        ? String(entry.date || '')
-        : parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-      return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, val: val, label: label };
-    });
-
-    return { yMax: yMax, points: points };
-  }
-
-  function formatProcessingStatus(status) {
-    if (status === 'succeeded') return { text: '● Completed', cls: 'text-light-on-surface' };
-    if (status === 'running') return { text: '◐ Running', cls: 'text-light-accent' };
-    if (status === 'failed') return { text: '✕ Failed', cls: 'text-light-error' };
-    return { text: '○ Queued', cls: 'text-light-on-surface-variant' };
-  }
-
-  function formatReviewStatus(reviewStatus) {
-    if (reviewStatus === 'pending') return { text: '◐ Pending', cls: 'text-light-accent' };
-    if (reviewStatus === 'complete') return { text: '✓ Complete', cls: 'text-light-on-surface-variant' };
-    return { text: '— Unavailable', cls: 'text-light-on-surface-variant' };
-  }
+  const analytics = root.ReviewDeskAnalytics || (typeof require !== 'undefined' ? require('./dashboard-analytics.js') : null);
 
   async function scanGet(path) {
     const response = await fetch('/api/scans' + path, {
@@ -280,58 +194,77 @@
     });
   }
 
-  function renderMetrics(summary) {
-    const totalScans = Number(summary.totalScans) || 0;
-    const totalFindings = Number(summary.totalFindings) || 0;
-    const pendingReviews = Number(summary.pendingReviews) || 0;
-    const completedReviews = Number(summary.completedReviews) || 0;
-    const resolvedTotal = pendingReviews + completedReviews;
-    const resolvedPct = resolvedTotal > 0 ? Math.round((completedReviews / resolvedTotal) * 100) : 0;
+  function animateCounter(el, target, pad) {
+    if (!el) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || target === 0) {
+      el.textContent = pad ? String(target).padStart(pad, '0') : String(target);
+      return;
+    }
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / 600, 1);
+      const val = Math.round((1 - Math.pow(1 - p, 3)) * target);
+      el.textContent = pad ? String(val).padStart(pad, '0') : String(val);
+      if (p < 1) window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
 
-    const scansEl = document.getElementById('metric-total-scans');
-    const findingsEl = document.getElementById('metric-total-findings');
-    const pendingEl = document.getElementById('metric-pending-reviews');
-    const completedEl = document.getElementById('metric-completed-reviews');
+  function renderMetrics(summary) {
+    const model = analytics.formatMetricSummary(summary);
+    const scansNoteEl = document.getElementById('metric-scans-note');
     const pendingNoteEl = document.getElementById('metric-pending-note');
     const resolvedEl = document.getElementById('metric-resolved-rate');
 
-    if (scansEl) scansEl.textContent = String(totalScans);
-    if (findingsEl) findingsEl.textContent = String(totalFindings);
-    if (pendingEl) pendingEl.textContent = String(pendingReviews).padStart(2, '0');
-    if (completedEl) completedEl.textContent = String(completedReviews);
+    animateCounter(document.getElementById('metric-total-scans'), model.totalScans, 0);
+    animateCounter(document.getElementById('metric-total-findings'), model.totalFindings, 0);
+    animateCounter(document.getElementById('metric-pending-reviews'), model.pendingReviews, 2);
+    animateCounter(document.getElementById('metric-completed-reviews'), model.completedReviews, 0);
+
+    if (scansNoteEl) scansNoteEl.textContent = model.recentWeekLabel;
     if (pendingNoteEl) {
-      pendingNoteEl.textContent = pendingReviews > 0 ? '● ACTION NEEDED' : '● ALL CLEAR';
-      pendingNoteEl.className = 'font-mono text-mono-sm ' + (pendingReviews > 0 ? 'text-light-accent' : 'text-light-success');
+      pendingNoteEl.textContent = model.pendingNote;
+      pendingNoteEl.className = 'font-mono text-mono-sm ' + model.pendingTone;
     }
-    if (resolvedEl) resolvedEl.textContent = resolvedPct + '% RESOLVED';
+    if (resolvedEl) resolvedEl.textContent = model.resolvedRateLabel;
   }
 
   function renderCategoryBreakdown(summary) {
     const total = Number(summary.totalFindings) || 0;
-    const breakdown = computeCategoryBreakdown(summary.categories, total);
+    const breakdown = analytics.computeCategoryBreakdown(summary.categories, total);
+    const decisions = analytics.computeClassificationSummary(summary.decisions, total);
 
     const sub = document.getElementById('category-subtitle');
     if (sub) sub.textContent = total + ' detection' + (total === 1 ? '' : 's') + ' across supported rules';
 
-    const map = [
+    [
       ['email', 'cat-email-count', 'cat-email-bar', 'cat-email-pct'],
       ['phone_in', 'cat-phone-count', 'cat-phone-bar', 'cat-phone-pct'],
       ['credential', 'cat-cred-count', 'cat-cred-bar', 'cat-cred-pct']
-    ];
-    map.forEach(function (item) {
+    ].forEach(function (item) {
       const data = breakdown[item[0]];
       const countEl = document.getElementById(item[1]);
       const barEl = document.getElementById(item[2]);
       const pctEl = document.getElementById(item[3]);
       if (countEl) countEl.textContent = String(data.count);
       if (barEl) barEl.style.width = data.pct + '%';
-      if (pctEl) pctEl.textContent = data.pct + '% of findings';
+      if (pctEl) pctEl.textContent = total > 0 ? data.pct + '% of findings' : 'No detections yet';
     });
+
+    const decPending = document.getElementById('dec-pending-count');
+    const decConfirmed = document.getElementById('dec-confirmed-count');
+    const decDismissed = document.getElementById('dec-dismissed-count');
+    if (decPending) decPending.textContent = String(decisions.pending);
+    if (decConfirmed) decConfirmed.textContent = String(decisions.confirmed);
+    if (decDismissed) decDismissed.textContent = String(decisions.dismissed);
   }
 
   function renderChart(dailyActivity, days) {
-    const series = computeChartSeries(dailyActivity, days);
+    const series = analytics.computeChartSeries(dailyActivity, days);
     const pts = series.points;
+    const emptyNote = document.getElementById('chart-empty-note');
+    if (emptyNote) emptyNote.hidden = series.hasActivity;
     if (!pts.length) return;
 
     const yMaxEl = document.getElementById('chart-y-max');
@@ -341,12 +274,7 @@
     if (yMid2El) yMid2El.textContent = String(Math.round((series.yMax * 2) / 3)).padStart(2, '0');
     if (yMid1El) yMid1El.textContent = String(Math.round(series.yMax / 3)).padStart(2, '0');
 
-    let dLine = 'M ' + pts[0].x + ' ' + pts[0].y;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const mx = (pts[i].x + pts[i + 1].x) / 2;
-      dLine += ' C ' + mx + ' ' + pts[i].y + ', ' + mx + ' ' + pts[i + 1].y + ', ' + pts[i + 1].x + ' ' + pts[i + 1].y;
-    }
-
+    const dLine = analytics.buildSmoothPath(pts);
     const linePath = document.getElementById('chart-line');
     const areaPath = document.getElementById('chart-area');
     const ptsGroup = document.getElementById('chart-points');
@@ -355,7 +283,7 @@
     const crosshair = document.getElementById('chart-crosshair');
 
     if (linePath) linePath.setAttribute('d', dLine);
-    if (areaPath) areaPath.setAttribute('d', dLine + ' L ' + pts[pts.length - 1].x + ' 155 L ' + pts[0].x + ' 155 Z');
+    if (areaPath) areaPath.setAttribute('d', analytics.buildAreaPath(dLine, pts, 155));
 
     if (ptsGroup) ptsGroup.replaceChildren();
     if (lblGroup) lblGroup.replaceChildren();
@@ -370,8 +298,11 @@
         c.setAttribute('fill', '#FFFFFF');
         c.setAttribute('stroke', '#EF3824');
         c.setAttribute('stroke-width', '2');
+        c.setAttribute('tabindex', '0');
+        c.setAttribute('aria-label', p.label + ': ' + p.val + ' scans');
         c.style.cursor = 'pointer';
-        c.addEventListener('mouseenter', function () {
+
+        function showPoint() {
           c.setAttribute('r', '5.5');
           c.setAttribute('fill', '#EF3824');
           if (crosshair) {
@@ -383,13 +314,17 @@
             tooltip.textContent = p.label + ' · ' + String(p.val).padStart(2, '0') + ' scan' + (p.val === 1 ? '' : 's');
             tooltip.hidden = false;
           }
-        });
-        c.addEventListener('mouseleave', function () {
+        }
+        function hidePoint() {
           c.setAttribute('r', days > 7 ? '2.8' : '4');
           c.setAttribute('fill', '#FFFFFF');
           if (crosshair) crosshair.setAttribute('opacity', '0');
           if (tooltip) tooltip.hidden = true;
-        });
+        }
+        c.addEventListener('mouseenter', showPoint);
+        c.addEventListener('mouseleave', hidePoint);
+        c.addEventListener('focus', showPoint);
+        c.addEventListener('blur', hidePoint);
         ptsGroup.appendChild(c);
       }
 
@@ -407,21 +342,24 @@
     });
   }
 
-  function renderRecentReviews(scans) {
+  function renderRecentReviews(scans, filterKey, onOpenDetail) {
+    const filtered = analytics.filterReviews(scans, filterKey);
     const tbody = document.getElementById('recent-reviews-tbody');
     const mobileList = document.getElementById('recent-reviews-mobile');
     const countEl = document.getElementById('recent-reviews-count');
-    if (countEl) countEl.textContent = scans.length + ' RECENT';
+    const emptyEl = document.getElementById('recent-reviews-empty');
+    const tableWrap = document.getElementById('recent-reviews-table-wrap');
+
+    if (countEl) countEl.textContent = filtered.length + ' SHOWN';
+    if (emptyEl) emptyEl.hidden = filtered.length > 0;
+    if (tableWrap) tableWrap.classList.toggle('md:hidden', filtered.length === 0);
+    if (mobileList) mobileList.classList.toggle('hidden', filtered.length === 0);
 
     if (tbody) tbody.replaceChildren();
     if (mobileList) mobileList.replaceChildren();
 
-    scans.forEach(function (scan) {
-      const ref = formatScanRef(scan.id);
-      const dateStr = formatRelativeDate(scan.createdAt);
-      const expStr = formatExpiresIn(scan.expiresAt);
-      const proc = formatProcessingStatus(scan.status);
-      const rev = formatReviewStatus(scan.reviewStatus);
+    filtered.forEach(function (scan) {
+      const rowModel = analytics.buildReviewRowModel(scan);
 
       if (tbody) {
         const tr = document.createElement('tr');
@@ -429,53 +367,165 @@
 
         const tdRef = document.createElement('td');
         tdRef.className = 'py-4 px-5 font-mono text-mono-md text-light-on-surface tabular-nums';
-        tdRef.textContent = ref;
+        tdRef.textContent = rowModel.ref;
 
         const tdDate = document.createElement('td');
         tdDate.className = 'py-4 px-5 text-body-md text-light-on-surface-variant';
-        tdDate.textContent = dateStr;
+        tdDate.textContent = rowModel.dateLabel;
+
+        const tdCount = document.createElement('td');
+        tdCount.className = 'py-4 px-5 font-mono text-mono-md text-light-on-surface tabular-nums';
+        tdCount.textContent = rowModel.findingCountLabel;
 
         const tdProc = document.createElement('td');
-        tdProc.className = 'py-4 px-5 font-mono text-mono-sm ' + proc.cls;
-        tdProc.textContent = proc.text;
+        tdProc.className = 'py-4 px-5 font-mono text-mono-sm ' + rowModel.processing.cls;
+        tdProc.textContent = rowModel.processing.text;
 
         const tdRev = document.createElement('td');
-        tdRev.className = 'py-4 px-5 font-mono text-mono-sm ' + rev.cls;
-        tdRev.textContent = rev.text;
+        tdRev.className = 'py-4 px-5 font-mono text-mono-sm ' + rowModel.review.cls;
+        tdRev.textContent = rowModel.review.text;
 
         const tdExp = document.createElement('td');
         tdExp.className = 'py-4 px-5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
-        tdExp.textContent = expStr;
+        tdExp.textContent = rowModel.expiresLabel;
 
-        tr.append(tdRef, tdDate, tdProc, tdRev, tdExp);
+        const tdAction = document.createElement('td');
+        tdAction.className = 'py-4 px-5 text-right';
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'font-label text-label-md text-light-on-surface group-hover:text-light-accent underline underline-offset-4';
+        openBtn.textContent = 'Open ↗';
+        openBtn.addEventListener('click', function () { onOpenDetail(scan.id); });
+        tdAction.appendChild(openBtn);
+
+        tr.append(tdRef, tdDate, tdCount, tdProc, tdRev, tdExp, tdAction);
         tbody.appendChild(tr);
       }
 
       if (mobileList) {
-        const row = document.createElement('div');
-        row.className = 'p-gutter-md flex items-center justify-between gap-gutter-md';
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'w-full text-left p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-accent-soft/35';
 
         const left = document.createElement('div');
         left.className = 'flex flex-col gap-0.5';
 
         const title = document.createElement('span');
         title.className = 'font-mono text-mono-md text-light-on-surface';
-        title.textContent = ref;
+        title.textContent = rowModel.ref;
 
         const sub = document.createElement('span');
         sub.className = 'text-body-sm text-light-on-surface-variant';
-        sub.textContent = dateStr + ' · ' + proc.text.replace(/^.\s*/, '') + ' · Expires in ' + expStr;
+        sub.textContent = rowModel.dateLabel + ' · ' + rowModel.findingCountLabel + ' findings · ' + rowModel.expiresLabel;
 
         left.append(title, sub);
 
         const right = document.createElement('span');
-        right.className = 'font-mono text-mono-sm ' + rev.cls;
-        right.textContent = rev.text;
+        right.className = 'font-mono text-mono-sm ' + rowModel.review.cls;
+        right.textContent = rowModel.review.text;
 
         row.append(left, right);
+        row.addEventListener('click', function () { onOpenDetail(scan.id); });
         mobileList.appendChild(row);
       }
     });
+  }
+
+  function initReviewDetailDialog(onSessionExpired) {
+    const dialog = document.getElementById('review-detail-dialog');
+    const closeBtn = document.getElementById('review-detail-close');
+    const refEl = document.getElementById('review-detail-ref');
+    const metaEl = document.getElementById('review-detail-meta');
+    const findingsEl = document.getElementById('review-detail-findings');
+    if (!dialog) return function () {};
+
+    if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
+
+    function addMetaCell(label, value) {
+      const box = document.createElement('div');
+      const k = document.createElement('span');
+      k.className = 'block font-mono text-mono-sm text-light-on-surface-variant';
+      k.textContent = label;
+      const v = document.createElement('span');
+      v.className = 'block font-mono text-mono-md text-light-on-surface mt-0.5';
+      v.textContent = value;
+      box.append(k, v);
+      metaEl.appendChild(box);
+    }
+
+    return async function openDetail(scanId) {
+      if (refEl) refEl.textContent = analytics.formatScanRef(scanId);
+      if (metaEl) metaEl.replaceChildren();
+      if (findingsEl) {
+        findingsEl.replaceChildren();
+        const loading = document.createElement('p');
+        loading.className = 'font-mono text-mono-sm text-light-on-surface-variant';
+        loading.textContent = 'LOADING METADATA…';
+        findingsEl.appendChild(loading);
+      }
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+
+      try {
+        const res = await scanGet('/' + encodeURIComponent(scanId) + '/findings');
+        if (res.status === 401) {
+          dialog.close();
+          onSessionExpired();
+          return;
+        }
+        if (!res.ok || !res.data) {
+          if (findingsEl) {
+            findingsEl.replaceChildren();
+            const err = document.createElement('p');
+            err.className = 'text-body-sm text-light-error';
+            err.textContent = 'Unable to load scan findings metadata.';
+            findingsEl.appendChild(err);
+          }
+          return;
+        }
+
+        const data = res.data;
+        if (metaEl) {
+          metaEl.replaceChildren();
+          addMetaCell('PROCESSING', analytics.formatProcessingStatus(data.status).text);
+          addMetaCell('REVIEW', analytics.formatReviewStatus(data.reviewStatus).text);
+          addMetaCell('EXPIRES IN', analytics.formatExpiresIn(data.expiresAt));
+        }
+        if (findingsEl) {
+          findingsEl.replaceChildren();
+          const list = Array.isArray(data.findings) ? data.findings : [];
+          if (!list.length) {
+            const empty = document.createElement('p');
+            empty.className = 'text-body-md text-light-on-surface-variant';
+            empty.textContent = data.status === 'succeeded'
+              ? 'No sensitive passages matched the detection rules.'
+              : 'Findings are not available while processing status is ' + data.status + '.';
+            findingsEl.appendChild(empty);
+            return;
+          }
+          const labels = { email: 'Email address', phone_in: 'Indian mobile number', credential: 'Labeled credential' };
+          list.forEach(function (f, idx) {
+            const item = document.createElement('div');
+            item.className = 'p-gutter-sm rounded border border-light-outline-variant bg-light-surface flex items-center justify-between gap-gutter-md';
+            const left = document.createElement('span');
+            left.className = 'font-body text-body-md text-light-on-surface';
+            left.textContent = (idx + 1) + '. ' + (labels[f.category] || f.category) + ' (units ' + f.start + '–' + f.end + ')';
+            const right = document.createElement('span');
+            right.className = 'font-mono text-mono-sm ' + (f.decision ? 'text-light-on-surface-variant' : 'text-light-accent');
+            right.textContent = f.decision ? f.decision.toUpperCase() : 'PENDING';
+            item.append(left, right);
+            findingsEl.appendChild(item);
+          });
+        }
+      } catch (_) {
+        if (findingsEl) {
+          findingsEl.replaceChildren();
+          const err = document.createElement('p');
+          err.className = 'text-body-sm text-light-error';
+          err.textContent = 'Network error while loading scan findings metadata.';
+          findingsEl.appendChild(err);
+        }
+      }
+    };
   }
 
   function initDashboardPage() {
@@ -486,9 +536,22 @@
     initEmptyRibbon();
 
     let currentSummary = null;
+    let currentScans = [];
     let currentRange = 7;
+    let currentFilter = 'all';
+    let inFlight = false;
+
+    function handleSessionExpired() {
+      const expBar = document.getElementById('session-expired-bar');
+      if (expBar) expBar.hidden = false;
+      showPanel('panel-expired');
+    }
+
+    const openDetail = initReviewDetailDialog(handleSessionExpired);
 
     async function loadDashboard() {
+      if (inFlight) return;
+      inFlight = true;
       const expBar = document.getElementById('session-expired-bar');
       if (expBar) expBar.hidden = true;
       showPanel('panel-loading');
@@ -496,8 +559,7 @@
       try {
         const meRes = await root.ReviewDeskAuth.authRequest('me');
         if (meRes.status === 401) {
-          if (expBar) expBar.hidden = false;
-          showPanel('panel-expired');
+          handleSessionExpired();
           return;
         }
         if (!meRes.ok || !meRes.data || !meRes.data.user) {
@@ -511,7 +573,7 @@
         const initialsEl = document.getElementById('account-avatar-initials');
         const shortEl = document.getElementById('account-menu-email-short');
         const fullEl = document.getElementById('account-menu-email');
-        if (initialsEl) initialsEl.textContent = initialsFromEmail(user.email);
+        if (initialsEl) initialsEl.textContent = analytics.initialsFromEmail(user.email);
         if (shortEl) shortEl.textContent = user.email;
         if (fullEl) fullEl.textContent = user.email;
 
@@ -521,8 +583,7 @@
         ]);
 
         if (summaryRes.status === 401 || listRes.status === 401) {
-          if (expBar) expBar.hidden = false;
-          showPanel('panel-expired');
+          handleSessionExpired();
           return;
         }
         if (!summaryRes.ok || !listRes.ok || !summaryRes.data || !listRes.data) {
@@ -533,9 +594,9 @@
         }
 
         currentSummary = summaryRes.data;
-        const scans = Array.isArray(listRes.data.scans) ? listRes.data.scans : [];
+        currentScans = Array.isArray(listRes.data.scans) ? listRes.data.scans : [];
 
-        if (currentSummary.totalScans === 0 && scans.length === 0) {
+        if (currentSummary.totalScans === 0 && currentScans.length === 0) {
           showPanel('panel-empty');
           return;
         }
@@ -543,12 +604,14 @@
         renderMetrics(currentSummary);
         renderCategoryBreakdown(currentSummary);
         renderChart(currentSummary.dailyActivity, currentRange);
-        renderRecentReviews(scans);
+        renderRecentReviews(currentScans, currentFilter, openDetail);
         showPanel('dashboard-content');
       } catch (_) {
         const codeEl = document.getElementById('panel-failed-code');
         if (codeEl) codeEl.textContent = 'ERR_NETWORK';
         showPanel('panel-failed');
+      } finally {
+        inFlight = false;
       }
     }
 
@@ -563,6 +626,20 @@
         btn.classList.add('bg-light-primary', 'text-light-on-primary');
         btn.classList.remove('text-light-on-surface-variant');
         if (currentSummary) renderChart(currentSummary.dailyActivity, currentRange);
+      });
+    });
+
+    document.querySelectorAll('.review-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentFilter = btn.dataset.reviewFilter || 'all';
+        document.querySelectorAll('.review-filter-btn').forEach(function (b) {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        renderRecentReviews(currentScans, currentFilter, openDetail);
       });
     });
 
@@ -596,21 +673,9 @@
     loadDashboard();
   }
 
-  const api = {
-    initialsFromEmail: initialsFromEmail,
-    formatScanRef: formatScanRef,
-    formatRelativeDate: formatRelativeDate,
-    formatExpiresIn: formatExpiresIn,
-    computeCategoryBreakdown: computeCategoryBreakdown,
-    computeChartSeries: computeChartSeries,
-    formatProcessingStatus: formatProcessingStatus,
-    formatReviewStatus: formatReviewStatus
-  };
-
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = api;
+    module.exports = analytics;
   } else {
-    root.ReviewDeskDashboard = api;
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initDashboardPage);
     } else {
