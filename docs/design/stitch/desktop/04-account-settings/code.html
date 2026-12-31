@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account settings — AI Security Review Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97c585bb57bf3305===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ribbon-red': '#EF3824',
+        'accent-crimson': '#920500',
+        'accent-soft': '#FCECE8',
+        'on-accent-soft': '#680300',
+        'token-highlight': '#FAD3C6',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#C82315',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F5F3EE',
+        'light-on-surface': '#181816',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDEAE2',
+        'light-surface-container': '#E5E1D8',
+        'light-on-surface-variant': '#5E5C56',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#D6D2C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#1B5E20',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter Tight"', 'sans-serif'],
+        'label': ['"Inter Tight"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+        'metric': ['"Inter Tight"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'metric-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'input-focus': '220ms',
+        'surface-enter': '480ms',
+        'dropdown-enter': '200ms',
+        'counter-up': '750ms',
+        'chart-draw': '1000ms',
+        'row-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'input-focus': '0ms',
+        'surface-enter': '0ms',
+        'dropdown-enter': '0ms',
+        'counter-up': '100ms',
+        'chart-draw': '150ms',
+        'row-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'input-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'dropdown-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'counter-up': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'row-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-token-highlight selection:text-light-on-surface">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Navigation (Shell Parity) -->
+    <header class="w-full border-b border-light-primary/80 bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1360px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../dashboard-desktop-refined/SecurityDashboardRefined.html" class="inline-flex items-center gap-gutter-sm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-ribbon-red">
+              <path d="M4 5V19M20 5V19M4 12H10M14 12H20M4 5H7M17 5H20M4 19H7M17 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">Review Desk</span>
+          </a>
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="../dashboard-desktop-refined/SecurityDashboardRefined.html" class="py-5 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+              <span data-design-text-token="label-lg">Overview</span>
+            </a>
+            <a href="#" class="py-5 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+              <span data-design-text-token="label-lg">New scan</span>
+            </a>
+            <a href="#" class="py-5 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+              <span data-design-text-token="label-lg">Review history</span>
+            </a>
+            <a href="#" aria-current="page" class="relative py-5 font-label text-label-lg text-light-on-surface">
+              <span data-design-text-token="label-lg">Account</span>
+              <span class="absolute left-0 right-0 bottom-0 h-0.5 bg-ribbon-red" aria-hidden="true"></span>
+            </a>
+          </nav>
+        </div>
+
+        <span class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest">
+          <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-mono-sm">MK</span>
+          <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-light-on-surface">Maya Kapoor</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1040px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+      <!-- Page Header -->
+      <section class="pb-gutter-lg border-b border-light-outline-variant flex flex-col gap-gutter-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">WORKSPACE / ACCOUNT</span>
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface">
+          Account <span class="font-editorial text-editorial-lg italic font-medium">settings.</span>
+        </h1>
+        <p data-design-text-token="body-lg" class="text-body-lg text-light-on-surface-variant">
+          Manage your identity, active session details, and data retention posture.
+        </p>
+      </section>
+
+      <!-- Account Email & Session Information -->
+      <section aria-label="Account and session details" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="md:col-span-4">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Identity &amp; session</h2>
+          <p data-design-text-token="body-sm" class="mt-gutter-xs text-body-sm text-light-on-surface-variant">Your workspace email and current authenticated session.</p>
+        </div>
+        <div class="md:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+          <div class="p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant">ACCOUNT EMAIL</span>
+              <span data-design-text-token="body-lg" class="block mt-gutter-xs text-body-lg text-light-on-surface">maya.kapoor@reviewdesk.sec</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VERIFIED</span>
+          </div>
+          <div class="p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div>
+              <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant">CURRENT SESSION</span>
+              <span data-design-text-token="body-md" class="block mt-gutter-xs text-body-md text-light-on-surface">Active · Started Today, 02:41 PM</span>
+            </div>
+            <div>
+              <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant">SESSION EXPIRATION</span>
+              <span data-design-text-token="body-md" class="block mt-gutter-xs text-body-md text-light-on-surface">Rolling 24-hour window</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy and Data Retention Information -->
+      <section aria-label="Privacy and retention" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="md:col-span-4">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Privacy &amp; retention</h2>
+          <p data-design-text-token="body-sm" class="mt-gutter-xs text-body-sm text-light-on-surface-variant">How saved scans and anonymous sessions are handled.</p>
+        </div>
+        <div class="md:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div>
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant">SAVED SCANS</span>
+            <span data-design-text-token="body-md" class="block mt-gutter-xs text-body-md text-light-on-surface">AES-256-GCM encrypted</span>
+          </div>
+          <div>
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant">DEFAULT RETENTION</span>
+            <span data-design-text-token="body-md" class="block mt-gutter-xs text-body-md text-light-on-surface">7 days (configurable 1–30 days)</span>
+          </div>
+          <div class="sm:col-span-2 pt-gutter-sm border-t border-light-outline-variant">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant">ANONYMOUS SCANNING</span>
+            <span data-design-text-token="body-md" class="block mt-gutter-xs text-body-md text-light-on-surface">Processed locally in your browser without server storage.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Session Controls: Sign out & Sign out of all devices -->
+      <section aria-label="Session actions" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-4">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Session control</h2>
+          <p data-design-text-token="body-sm" class="mt-gutter-xs text-body-sm text-light-on-surface-variant">End your current session or revoke all active sessions.</p>
+        </div>
+        <div class="md:col-span-8 flex flex-wrap items-center gap-gutter-md">
+          <button id="open-logout-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-accent transition-colors">
+            <span data-design-text-token="label-lg">Sign out</span>
+          </button>
+          <button id="open-logout-all-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md border border-light-accent text-light-accent bg-light-surface-container-lowest font-label text-label-lg hover:bg-accent-soft transition-colors">
+            <span data-design-text-token="label-lg">Sign out of all devices</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Logout Confirmation Dialog -->
+  <div id="dialog-logout" role="dialog" aria-modal="true" aria-labelledby="dialog-logout-title" hidden class="fixed inset-0 z-50 bg-light-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-md shadow-sm">
+      <span class="font-mono text-mono-sm text-light-on-surface-variant">CONFIRM SIGN OUT</span>
+      <h3 id="dialog-logout-title" class="font-headline text-headline-md text-light-on-surface">Sign out of this browser?</h3>
+      <p class="text-body-md text-light-on-surface-variant">Your encrypted saved scans remain protected in your workspace until their retention period expires.</p>
+      <div class="mt-gutter-sm flex items-center justify-end gap-gutter-sm">
+        <button type="button" class="close-dialog px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:border-light-primary">Cancel</button>
+        <a href="../login-desktop-refined/LoginRefined.html" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-accent">Sign out ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout From All Devices Confirmation Dialog -->
+  <div id="dialog-logout-all" role="dialog" aria-modal="true" aria-labelledby="dialog-logout-all-title" hidden class="fixed inset-0 z-50 bg-light-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-md shadow-sm">
+      <span class="font-mono text-mono-sm text-light-accent">REVOKE ALL SESSIONS</span>
+      <h3 id="dialog-logout-all-title" class="font-headline text-headline-md text-light-on-surface">Sign out of all devices?</h3>
+      <p class="text-body-md text-light-on-surface-variant">Every active session across all browsers and devices will be terminated immediately. You will need to sign in again.</p>
+      <div class="mt-gutter-sm flex items-center justify-end gap-gutter-sm">
+        <button type="button" class="close-dialog px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:border-light-primary">Cancel</button>
+        <a href="../login-desktop-refined/LoginRefined.html" class="px-gutter-lg py-gutter-sm rounded-md bg-light-accent text-light-on-accent font-label text-label-lg hover:bg-accent-crimson">Sign out everywhere</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const d1 = document.getElementById('dialog-logout');
+      const d2 = document.getElementById('dialog-logout-all');
+      document.getElementById('open-logout-btn').addEventListener('click', () => d1.hidden = false);
+      document.getElementById('open-logout-all-btn').addEventListener('click', () => d2.hidden = false);
+      document.querySelectorAll('.close-dialog').forEach(btn => {
+        btn.addEventListener('click', () => { d1.hidden = true; d2.hidden = true; });
+      });
+    })();
+  </script>
+
+
+</body></html>

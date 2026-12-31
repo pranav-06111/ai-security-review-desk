@@ -159,6 +159,46 @@ byId('download').onclick = () => {
 input.value = example;
 render();
 
+if (window.ReviewDeskAuth) {
+  const signInLink = byId('auth-signin');
+  const dashboardLink = byId('auth-dashboard');
+  const userLabel = byId('auth-user');
+  const signOutBtn = byId('auth-signout');
+
+  function renderAuthState(user) {
+    if (user && user.email) {
+      if (signInLink) signInLink.hidden = true;
+      if (dashboardLink) dashboardLink.hidden = false;
+      if (userLabel) {
+        userLabel.textContent = user.email;
+        userLabel.hidden = false;
+      }
+      if (signOutBtn) signOutBtn.hidden = false;
+    } else {
+      if (signInLink) signInLink.hidden = false;
+      if (dashboardLink) dashboardLink.hidden = true;
+      if (userLabel) {
+        userLabel.textContent = '';
+        userLabel.hidden = true;
+      }
+      if (signOutBtn) signOutBtn.hidden = true;
+    }
+  }
+
+  window.ReviewDeskAuth.fetchCurrentUser().then(renderAuthState);
+  if (signOutBtn) {
+    signOutBtn.onclick = async () => {
+      signOutBtn.disabled = true;
+      try {
+        await window.ReviewDeskAuth.logoutCurrentSession();
+      } finally {
+        signOutBtn.disabled = false;
+        renderAuthState(null);
+      }
+    };
+  }
+}
+
 // Project a twisting band of parallel red lines across the masthead.
 const canvas = document.querySelector('canvas');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

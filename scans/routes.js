@@ -57,6 +57,9 @@ function scanRouter(env = process.env, getKeys = loadKeys) {
     }
     res.json(await reviews.list(req.pool, req.user.id, Number(limit), Number(offset)));
   });
+  router.get('/summary', async (req, res) => {
+    res.json(await reviews.summary(req.pool, req.user.id));
+  });
   router.param('id', (req, res, next, id) => uuid.test(id) ? next() : missing(res));
   for (const [path, read] of [['/:id', reviews.open], ['/:id/status', reviews.status],
     ['/:id/findings', reviews.findings]]) {

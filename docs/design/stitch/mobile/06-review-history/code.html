@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review history — AI Security Review Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97c585bb57bf3305===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ribbon-red': '#EF3824',
+        'accent-crimson': '#920500',
+        'accent-soft': '#FCECE8',
+        'on-accent-soft': '#680300',
+        'token-highlight': '#FAD3C6',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#C82315',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F5F3EE',
+        'light-on-surface': '#181816',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDEAE2',
+        'light-surface-container': '#E5E1D8',
+        'light-on-surface-variant': '#5E5C56',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#D6D2C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#1B5E20',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter Tight"', 'sans-serif'],
+        'label': ['"Inter Tight"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+        'metric': ['"Inter Tight"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'metric-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'input-focus': '220ms',
+        'surface-enter': '480ms',
+        'dropdown-enter': '200ms',
+        'counter-up': '750ms',
+        'chart-draw': '1000ms',
+        'row-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'input-focus': '0ms',
+        'surface-enter': '0ms',
+        'dropdown-enter': '0ms',
+        'counter-up': '100ms',
+        'chart-draw': '150ms',
+        'row-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'input-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'dropdown-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'counter-up': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'row-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-token-highlight selection:text-light-on-surface">
+  <div class="min-h-screen flex flex-col">
+    <header class="w-full border-b border-light-primary/80 bg-light-surface sticky top-0 z-30">
+      <div class="px-page-margin-mobile h-14 flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="m-hist-nav-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="m-hist-drawer" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <a href="../dashboard-mobile-refined/SecurityDashboardMobileRefined.html" class="inline-flex items-center gap-gutter-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-ribbon-red">
+              <path d="M4 5V19M20 5V19M4 12H10M14 12H20M4 5H7M17 5H20M4 19H7M17 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path>
+            </svg>
+            <span class="font-headline text-title-md text-light-on-surface tracking-tight">Review Desk</span>
+          </a>
+        </div>
+        <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-mono-sm">MK</span>
+      </div>
+      <nav id="m-hist-drawer" aria-label="Mobile navigation" hidden class="border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../dashboard-mobile-refined/SecurityDashboardMobileRefined.html" class="py-2 font-label text-label-lg text-light-on-surface-variant pl-gutter-sm">Overview</a>
+        <a href="../new-scan-mobile/NewSecurityScanMobile.html" class="py-2 font-label text-label-lg text-light-on-surface-variant pl-gutter-sm">New scan</a>
+        <a href="#" aria-current="page" class="py-2 font-label text-label-lg text-light-on-surface border-l-2 border-ribbon-red pl-gutter-sm">Review history</a>
+        <a href="../account-settings-mobile/AccountSettingsMobile.html" class="py-2 font-label text-label-lg text-light-on-surface-variant pl-gutter-sm">Account</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="pb-gutter-md border-b border-light-outline-variant flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">06 / ENCRYPTED ARCHIVE</span>
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface">
+          Review <span class="font-editorial text-editorial-lg-mobile italic font-medium">history.</span>
+        </h1>
+        <p class="text-body-md text-light-on-surface-variant">Revisit your saved scans and continue your reviews.</p>
+        <div class="mt-gutter-sm flex items-center gap-1.5">
+          <button type="button" data-mh="pop" class="mh-btn px-2.5 py-1 rounded font-mono text-mono-sm bg-light-primary text-light-on-primary">Populated</button>
+          <button type="button" data-mh="none" class="mh-btn px-2.5 py-1 rounded font-mono text-mono-sm text-light-on-surface-variant">No results</button>
+          <button type="button" data-mh="empty" class="mh-btn px-2.5 py-1 rounded font-mono text-mono-sm text-light-on-surface-variant">Empty</button>
+        </div>
+      </section>
+
+      <!-- Search & Filters -->
+      <section class="flex flex-col gap-gutter-sm">
+        <input id="m-search" type="search" placeholder="Search scan reference (e.g. SCAN-024)" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md focus:border-ribbon-red focus:ring-ribbon-red">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <select id="m-f-rev" aria-label="Review status" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-sm py-2">
+            <option value="all">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Reviewed">Reviewed</option>
+          </select>
+          <select id="m-sort" aria-label="Sort by" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-sm py-2">
+            <option value="newest">Newest first</option>
+            <option value="expiring">Expiring soon</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Compact History List -->
+      <section id="m-hist-list" class="bg-light-surface-container-lowest border border-light-primary rounded-lg divide-y divide-light-outline-variant">
+        <div class="p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md text-light-on-surface">SCAN-024</span>
+            <span class="font-mono text-mono-sm text-light-accent">◐ Pending</span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant">Today, 02:41 PM · 08 findings · Expires Jan 02 (7d)</span>
+          <div class="flex items-center justify-between pt-1">
+            <a href="../detailed-review-mobile/DetailedReviewMobile.html" class="font-label text-label-md text-light-on-surface">Open review ↗</a>
+            <button type="button" class="m-del-open font-label text-label-md text-light-on-surface-variant">Delete</button>
+          </div>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md text-light-on-surface">SCAN-022</span>
+            <span class="font-mono text-mono-sm text-light-accent">EXPIRING SOON (2d)</span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant">Yesterday · 12 findings · ◐ Pending</span>
+          <div class="flex items-center justify-between pt-1">
+            <a href="../detailed-review-mobile/DetailedReviewMobile.html" class="font-label text-label-md text-light-on-surface">Open review ↗</a>
+            <button type="button" class="m-del-open font-label text-label-md text-light-on-surface-variant">Delete</button>
+          </div>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md text-light-on-surface">SCAN-021</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">● Reviewed</span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant">Yesterday · 03 findings · Expires Jan 01 (6d)</span>
+          <div class="flex items-center justify-between pt-1">
+            <a href="../detailed-review-mobile/DetailedReviewMobile.html" class="font-label text-label-md text-light-on-surface">Open review ↗</a>
+            <button type="button" class="m-del-open font-label text-label-md text-light-on-surface-variant">Delete</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="m-hist-none" hidden class="p-gutter-xl bg-light-surface-container-lowest border border-light-outline-variant rounded-lg text-center flex flex-col gap-2">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">NO MATCHING SCANS</span>
+        <p class="text-body-md text-light-on-surface-variant">Try clearing your search or filters.</p>
+      </div>
+
+      <div id="m-hist-empty" hidden class="p-gutter-xl bg-light-surface-container-lowest border border-light-outline-variant rounded-lg text-center flex flex-col gap-3">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">ARCHIVE EMPTY</span>
+        <p class="text-body-md text-light-on-surface-variant">No saved security scans yet.</p>
+        <a href="../new-scan-mobile/NewSecurityScanMobile.html" class="py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md">Start a new scan ↗</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Delete Dialog -->
+  <div id="m-del-dialog" role="dialog" aria-modal="true" hidden class="fixed inset-0 z-50 bg-light-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-sm bg-light-surface-container-lowest border border-light-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <span class="font-mono text-mono-sm text-light-accent">DELETE ENCRYPTED SCAN</span>
+      <h3 class="font-headline text-headline-md text-light-on-surface">Delete this scan?</h3>
+      <p class="text-body-md text-light-on-surface-variant">This encrypted record will be permanently removed.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="m-del-cancel" type="button" class="px-4 py-2 rounded-md border border-light-outline-variant font-label text-label-md">Cancel</button>
+        <button id="m-del-confirm" type="button" class="px-4 py-2 rounded-md bg-light-accent text-light-on-accent font-label text-label-md">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const nb = document.getElementById('m-hist-nav-btn'), dr = document.getElementById('m-hist-drawer');
+      nb.addEventListener('click', () => { dr.hidden = !dr.hidden; nb.setAttribute('aria-expanded', String(!dr.hidden)); });
+
+      const list = document.getElementById('m-hist-list'), none = document.getElementById('m-hist-none'), empty = document.getElementById('m-hist-empty');
+      document.querySelectorAll('.mh-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.mh-btn').forEach(x => {
+            const a = x === b;
+            x.classList.toggle('bg-light-primary', a); x.classList.toggle('text-light-on-primary', a); x.classList.toggle('text-light-on-surface-variant', !a);
+          });
+          const s = b.dataset.mh;
+          list.hidden = s !== 'pop'; none.hidden = s !== 'none'; empty.hidden = s !== 'empty';
+        });
+      });
+
+      const dlg = document.getElementById('m-del-dialog');
+      document.querySelectorAll('.m-del-open').forEach(b => b.addEventListener('click', () => dlg.hidden = false));
+      document.getElementById('m-del-cancel').addEventListener('click', () => dlg.hidden = true);
+      document.getElementById('m-del-confirm').addEventListener('click', () => dlg.hidden = true);
+    })();
+  </script>
+
+
+</body></html>

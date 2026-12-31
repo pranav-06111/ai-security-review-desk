@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in (Refined) — AI Security Review Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97c585bb57bf3305===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ribbon-red': '#EF3824',
+        'accent-crimson': '#920500',
+        'accent-soft': '#FCECE8',
+        'on-accent-soft': '#680300',
+        'token-highlight': '#FAD3C6',
+        'light-primary': '#181816',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#C82315',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F5F3EE',
+        'light-on-surface': '#181816',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDEAE2',
+        'light-surface-container': '#E5E1D8',
+        'light-on-surface-variant': '#5E5C56',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#D6D2C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#1B5E20',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter Tight"', 'sans-serif'],
+        'label': ['"Inter Tight"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+        'metric': ['"Inter Tight"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'metric-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'input-focus': '220ms',
+        'surface-enter': '480ms',
+        'dropdown-enter': '200ms',
+        'counter-up': '750ms',
+        'chart-draw': '1000ms',
+        'row-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'input-focus': '0ms',
+        'surface-enter': '0ms',
+        'dropdown-enter': '0ms',
+        'counter-up': '100ms',
+        'chart-draw': '150ms',
+        'row-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'input-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'dropdown-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'counter-up': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'row-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes scanSweepX {
+      0% { transform: translateX(-100%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(400%); opacity: 0; }
+    }
+    .scan-progress-bar { animation: scanSweepX 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .scan-progress-bar { animation: none; transform: translateX(0); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-token-highlight selection:text-light-on-surface">
+  <div class="min-h-screen flex flex-col">
+    <!-- Mobile Top Header -->
+    <header class="w-full border-b border-light-primary/80 bg-light-surface sticky top-0 z-20">
+      <div class="px-page-margin-mobile h-14 flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-gutter-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-ribbon-red">
+            <path d="M4 5V19M20 5V19M4 12H10M14 12H20M4 5H7M17 5H20M4 19H7M17 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tracking-tight">Review Desk</span>
+        </a>
+        <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+          Continue without account →
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- Editorial Heading Separated Cleanly Above Sculptural Ribbon Banner -->
+      <section aria-label="Brand statement" class="px-page-margin-mobile pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">01 / ACCESS</span>
+          <span id="m-scan-coord" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SCAN_X 0.28</span>
+        </div>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">
+          Your reviews.
+          <span class="font-editorial text-editorial-lg-mobile italic font-medium block">Under your control.</span>
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Access your encrypted scans and continue your security reviews.
+        </p>
+      </section>
+
+      <!-- Dedicated Layered Ribbon + Scanning Line Banner -->
+      <div class="relative w-full h-36 border-y border-light-outline-variant overflow-hidden pointer-events-none" aria-hidden="true">
+        <canvas id="m-login-ribbon" class="w-full h-full block"></canvas>
+      </div>
+
+      <!-- Authentication Form -->
+      <section aria-label="Sign in form" class="px-page-margin-mobile py-gutter-xl flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-gutter-lg">
+            <div>
+              <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Welcome back.</h2>
+              <p data-design-text-token="body-md" class="mt-gutter-xs text-body-md text-light-on-surface-variant">Sign in to your security workspace.</p>
+            </div>
+            <button id="m-preview-loading" type="button" class="font-mono text-mono-sm text-light-on-surface-variant underline underline-offset-4 whitespace-nowrap shrink-0">Preview loading</button>
+          </div>
+
+          <form id="m-login-form" class="flex flex-col gap-gutter-lg" novalidate>
+            <label class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+              <input id="m-login-email" type="email" placeholder="maya.kapoor@reviewdesk.sec" autocomplete="email" inputmode="email" required class="w-full px-gutter-md py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/50 focus:outline-none focus:border-ribbon-red focus:ring-1 focus:ring-ribbon-red">
+              <span id="m-login-email-err" role="alert" class="text-body-sm text-light-error" hidden>Enter a valid email address.</span>
+            </label>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="m-login-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <input id="m-login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required class="w-full pl-gutter-md pr-12 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/50 focus:outline-none focus:border-ribbon-red focus:ring-1 focus:ring-ribbon-red">
+                <button id="m-toggle-pw" type="button" aria-label="Show password" class="absolute right-1.5 inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="m-login-pw-err" role="alert" class="text-body-sm text-light-error" hidden>Password must be at least 15 characters.</span>
+            </div>
+
+            <div id="m-login-progress" class="flex flex-col gap-gutter-xs py-gutter-xs" hidden>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-accent">VERIFYING WORKSPACE KEY</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">TLS 1.3</span>
+              </div>
+              <div class="w-full h-0.5 bg-light-outline-variant overflow-hidden rounded-full">
+                <div class="w-1/4 h-full bg-ribbon-red scan-progress-bar"></div>
+              </div>
+            </div>
+
+            <div id="m-login-success" class="p-gutter-md rounded-md bg-accent-soft border border-ribbon-red/40 flex items-center justify-between" hidden>
+              <div>
+                <span class="block font-label text-label-md text-on-accent-soft">Workspace unlocked</span>
+                <span class="block text-body-sm text-on-accent-soft/80">Opening your security overview…</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-accent">OK</span>
+            </div>
+
+            <button id="m-login-submit" type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-accent transition-colors">
+              <span>Sign in ↗</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <p class="text-body-md text-light-on-surface-variant">
+            New here? <a href="../register-mobile-refined/RegistrationMobileRefined.html" class="font-medium text-light-on-surface underline decoration-light-outline-variant underline-offset-4">Create an account.</a>
+          </p>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant">Anonymous scans stay in your browser.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const pw = document.getElementById('m-login-password');
+      const toggle = document.getElementById('m-toggle-pw');
+      toggle.addEventListener('click', function () {
+        const show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        toggle.querySelector('span').textContent = show ? 'visibility_off' : 'visibility';
+      });
+
+      const progress = document.getElementById('m-login-progress');
+      const submitBtn = document.getElementById('m-login-submit');
+      const success = document.getElementById('m-login-success');
+      document.getElementById('m-preview-loading').addEventListener('click', function () {
+        const show = progress.hidden;
+        progress.hidden = !show;
+        submitBtn.disabled = show;
+        submitBtn.querySelector('span').textContent = show ? 'Signing in…' : 'Sign in ↗';
+      });
+
+      document.getElementById('m-login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('m-login-email');
+        const validE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+        const validP = pw.value.length >= 15;
+        document.getElementById('m-login-email-err').hidden = validE;
+        document.getElementById('m-login-pw-err').hidden = validP;
+        if (!validE || !validP) return;
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'Signing in…';
+        progress.hidden = false;
+        setTimeout(function () {
+          progress.hidden = true;
+          success.hidden = false;
+          submitBtn.querySelector('span').textContent = 'Signed in ✓';
+        }, 900);
+      });
+
+      const canvas = document.getElementById('m-login-ribbon');
+      const coord = document.getElementById('m-scan-coord');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, phase = 0.45, scanX = 0.28;
+
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = r.width; h = r.height;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const strands = 24;
+        const steps = 80;
+        const cy = h * 0.52;
+        const amp = h * 0.24;
+        const halfThick = h * 0.22;
+
+        for (let s = 0; s < strands; s++) {
+          const norm = (s / (strands - 1)) * 2 - 1;
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const x = t * (w + 20) - 10;
+            const wave = Math.sin(t * Math.PI * 2 + phase) * amp + Math.cos(t * Math.PI * 1.1 - phase * 0.5) * (amp * 0.25);
+            const twist = Math.sin(t * Math.PI * 2.4 + phase * 0.8);
+            const y = cy + wave + norm * halfThick * twist;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          const z = Math.abs(norm);
+          ctx.strokeStyle = z > 0.68 ? 'rgba(146, 5, 0, 0.44)' : z > 0.35 ? 'rgba(200, 35, 21, 0.72)' : 'rgba(239, 56, 36, 0.9)';
+          ctx.lineWidth = z > 0.68 ? 0.85 : 1.15;
+          ctx.stroke();
+        }
+
+        const sx = scanX * w;
+        const grad = ctx.createLinearGradient(sx - 36, 0, sx + 2, 0);
+        grad.addColorStop(0, 'rgba(239, 56, 36, 0)');
+        grad.addColorStop(1, 'rgba(239, 56, 36, 0.14)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(sx - 36, 0, 38, h);
+
+        ctx.beginPath();
+        ctx.moveTo(sx, 0); ctx.lineTo(sx, h);
+        ctx.strokeStyle = 'rgba(239, 56, 36, 0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#EF3824';
+        ctx.fillRect(sx - 3, 0, 6, 3);
+        ctx.fillRect(sx - 3, h - 3, 6, 3);
+
+        if (coord && !reducedMotion) coord.textContent = 'SCAN_X ' + Math.max(0, Math.min(1, scanX)).toFixed(2);
+        if (!reducedMotion) {
+          phase += 0.0065;
+          scanX += 0.0024;
+          if (scanX > 1.08) scanX = -0.08;
+          requestAnimationFrame(draw);
+        }
+      }
+      window.addEventListener('resize', resize);
+      resize(); draw();
+    })();
+  </script>
+
+
+</body></html>

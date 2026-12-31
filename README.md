@@ -68,6 +68,8 @@ The browser workspace processes text in memory and makes no scan API requests. A
 
 ## Implementation
 
+See the [approved Stitch design handoff](docs/design/README.md) for desktop and mobile references, motion specifications and export limitations.
+
 | File | Responsibility |
 | --- | --- |
 | `index.html` | Response editor, findings panel, and preview dialog |
