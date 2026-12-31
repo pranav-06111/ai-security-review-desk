@@ -17,12 +17,13 @@ app.use((req, res, next) => {
 });
 
 // Serve only the public client files from this mixed source directory.
-for (const file of ['index.html', 'desk.js', 'rules.js', 'style.css', 'login.html', 'register.html', 'auth.js']) {
+for (const file of ['index.html', 'desk.js', 'rules.js', 'style.css', 'login.html', 'register.html', 'auth.js', 'dashboard.html', 'dashboard.js']) {
   app.get('/' + file, (req, res) => res.sendFile(file, { root: __dirname }));
 }
 app.get('/', (req, res) => res.sendFile('index.html', { root: __dirname }));
 app.get('/login', (req, res) => res.sendFile('login.html', { root: __dirname }));
 app.get('/register', (req, res) => res.sendFile('register.html', { root: __dirname }));
+app.get('/dashboard', (req, res) => res.sendFile('dashboard.html', { root: __dirname }));
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();

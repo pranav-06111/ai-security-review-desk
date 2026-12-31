@@ -17,6 +17,9 @@ function scan(body, type = 'application/json') {
 
 test('serves the UI and health check with private files excluded', async () => {
   assert.equal((await fetch(base)).status, 200);
+  for (const route of ['/login', '/register', '/dashboard', '/dashboard.html', '/dashboard.js']) {
+    assert.equal((await fetch(base + route)).status, 200, route + ' should return 200');
+  }
   assert.deepEqual(await (await fetch(base + '/api/health')).json(), { status: 'ok' });
   for (const path of ['/server.js', '/.git/config', '/.env', '/package.json', '/.env.migration',
     '/db/config.js', '/db/migrations/001_accounts.sql']) {
