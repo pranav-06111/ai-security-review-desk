@@ -17,7 +17,7 @@ app.use((req, res, next) => {
 });
 
 // Serve only the public client files from this mixed source directory.
-for (const file of ['index.html', 'desk.js', 'rules.js', 'style.css', 'login.html', 'register.html', 'auth.js', 'dashboard.html', 'dashboard.js']) {
+for (const file of ['index.html', 'desk.js', 'rules.js', 'style.css', 'login.html', 'register.html', 'auth.js', 'dashboard.html', 'dashboard.js', 'dashboard-analytics.js']) {
   app.get('/' + file, (req, res) => res.sendFile(file, { root: __dirname }));
 }
 app.get('/', (req, res) => res.sendFile('index.html', { root: __dirname }));
