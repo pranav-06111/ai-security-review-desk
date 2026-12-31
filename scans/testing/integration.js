@@ -317,3 +317,46 @@ test('missing configuration and database failures return only a generic service 
     db.getPool = getPool;
   }
 });
+
+test('dashboard summary aggregates owned unexpired scans and findings without decrypting', async () => {
+  assert.equal((await request(null, '/summary')).status, 401);
+  assert.equal((await request(owner, '/summary', undefined, 'GET', { origin: 'https://example.org' })).status, 403);
+
+  const empty = await request(owner, '/summary');
+  assert.equal(empty.status, 200);
+  assert.equal(empty.body.totalScans, 0);
+  assert.equal(empty.body.pendingReviews, 0);
+  assert.equal(empty.body.completedReviews, 0);
+  assert.equal(empty.body.totalFindings, 0);
+  assert.deepEqual(empty.body.categories, { email: 0, phone_in: 0, credential: 0 });
+  assert.equal(empty.body.dailyActivity.length, 30);
+
+  const queuedId = await queue();
+  const doneId = await queue();
+  const expiredId = await queue();
+  await processNext(pool, getKeys);
+  await processNext(pool, getKeys);
+
+  // Mark one processed scan's findings complete, expire another, and ensure other account stays isolated.
+  await cluster.admin.query(`UPDATE review_desk.findings SET decision='confirmed', decided_at=now(), revision=1
+    WHERE submission_id=$1`, [doneId]);
+  await cluster.admin.query(`UPDATE review_desk.scan_submissions
+    SET created_at=now()-interval '2 hours', expires_at=now()-interval '1 second'
+    WHERE id=$1`, [expiredId]);
+
+  online = false; // Summary must not require encryption keys or decrypt plaintext.
+  const ownerSummary = await request(owner, '/summary');
+  assert.equal(ownerSummary.status, 200);
+  assert.equal(ownerSummary.body.totalScans, 2);
+  assert.equal(ownerSummary.body.pendingReviews, 1);
+  assert.equal(ownerSummary.body.completedReviews, 1);
+  assert.equal(ownerSummary.body.totalFindings, 8);
+  assert.deepEqual(ownerSummary.body.categories, { email: 4, phone_in: 2, credential: 2 });
+  assert.equal(ownerSummary.body.dailyActivity.at(-1).count, 2);
+
+  const otherSummary = await request(other, '/summary');
+  assert.equal(otherSummary.status, 200);
+  assert.equal(otherSummary.body.totalScans, 0);
+  assert.equal(otherSummary.body.totalFindings, 0);
+  assert.ok(queuedId);
+});
